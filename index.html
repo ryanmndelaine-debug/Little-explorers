@@ -4,105 +4,505 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#5b70df">
-<title>Little Explorers</title>
+<title>Little Explorers – Growing Adventures</title>
 <style>
 :root{--ink:#26345c;--purple:#6659d9;--pink:#ff83a8;--yellow:#ffd75e;--mint:#76dfc1;--sky:#a9ddff;--paper:#fffdf7}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:#eaf5ff}body{min-height:100svh;background:radial-gradient(circle at 15% 10%,#fff8cf 0 9%,transparent 10%),linear-gradient(145deg,#c8eeff,#f8e5ff 58%,#fff2c9);padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
-button{font:inherit;cursor:pointer;border:0;color:var(--ink);touch-action:manipulation}button:focus-visible{outline:4px solid #253c83;outline-offset:3px}
-.app{max-width:900px;margin:auto;min-height:100svh;padding:12px 0 28px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.brand{font-weight:1000;font-size:clamp(22px,5vw,34px);letter-spacing:-1px;color:#5146bd;text-shadow:0 2px white}.pill{background:#fff;border-radius:99px;padding:9px 13px;font-weight:900;box-shadow:0 4px 0 #d9d7f3}.hero{background:linear-gradient(120deg,#786be8,#a18df6);border-radius:28px;padding:22px;color:white;box-shadow:0 8px 0 #5548bd;position:relative;overflow:hidden}.hero h1{font-size:clamp(27px,6vw,42px);margin:0 0 6px}.hero p{font-size:17px;margin:0;max-width:600px;line-height:1.4}.hero .mascot{position:absolute;right:16px;bottom:-10px;font-size:clamp(70px,16vw,120px);filter:drop-shadow(0 5px 0 #5747b8)}
-.section-title{font-size:23px;margin:22px 4px 12px;font-weight:1000}.profiles,.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.profile,.world{border-radius:22px;padding:17px 12px;background:white;box-shadow:0 6px 0 #d6d8ef;text-align:center;min-height:140px;transition:transform .12s}.profile:active,.world:active,.choice:active,.bigbtn:active{transform:scale(.97)}.profile .emoji{font-size:45px}.profile strong{display:block;font-size:18px;margin-top:5px}.profile small{color:#71809f;font-weight:800}.world{min-height:176px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:3px solid transparent}.world .emoji{font-size:52px}.world strong{font-size:19px}.world small{font-weight:800;color:#74809b}.world.locked{opacity:.55;filter:grayscale(.5)}.world.done{border-color:#70d8b7}.bar{height:12px;background:#e8eafa;border-radius:20px;overflow:hidden;margin:7px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#6edbb7,#ffd45e);width:0}
-.panel{background:#fff;border-radius:26px;padding:20px;box-shadow:0 7px 0 #d6d8ef;margin-top:14px}.screen{display:none}.screen.active{display:block}.back{background:#fff;border-radius:99px;padding:10px 15px;font-weight:900;box-shadow:0 4px 0 #d6d8ef;margin-bottom:12px}.question{font-size:clamp(24px,5vw,34px);font-weight:1000;text-align:center;line-height:1.2;margin:10px 0}.instruction{text-align:center;color:#647294;font-size:18px;font-weight:800;margin:5px 0 15px}.big-visual{text-align:center;font-size:clamp(70px,18vw,120px);min-height:130px;display:flex;align-items:center;justify-content:center}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{background:#f1f3ff;border:3px solid #dfe2ff;border-radius:22px;min-height:100px;font-size:clamp(26px,6vw,38px);font-weight:1000;box-shadow:0 5px 0 #d9dcf6;padding:12px}.choice.correct{background:#d8ffed;border-color:#65d8af}.choice.wrong{background:#ffe1e8;border-color:#ff9db5}.feedback{text-align:center;font-size:23px;font-weight:1000;min-height:38px;margin:14px 0 5px}.bigbtn{display:block;width:100%;border-radius:20px;background:var(--yellow);padding:16px;font-size:20px;font-weight:1000;box-shadow:0 6px 0 #e6b83c;margin-top:12px}.secondary{background:#dff7ff;box-shadow:0 5px 0 #a9dce9}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.smallnote{font-size:13px;color:#6f7c9c;text-align:center;margin-top:14px}.stars{color:#e6a900}.parentstat{background:#f3f5ff;border-radius:16px;padding:12px;margin:8px 0;font-weight:800}.hide{display:none!important}
-@media(min-width:650px){.worlds{grid-template-columns:repeat(4,1fr)}.profiles{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,1fr)}}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:#eaf5ff}
+body{min-height:100svh;background:radial-gradient(circle at 15% 10%,#fff8cf 0 9%,transparent 10%),linear-gradient(145deg,#c8eeff,#f8e5ff 58%,#fff2c9);padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+button,input,select{font:inherit}button{cursor:pointer;border:0;color:var(--ink);touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #253c83;outline-offset:3px}
+.app{max-width:980px;margin:auto;min-height:100svh;padding:12px 0 30px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.brand{font-weight:1000;font-size:clamp(22px,5vw,34px);letter-spacing:-1px;color:#5146bd;text-shadow:0 2px white}.pill{background:#fff;border-radius:99px;padding:9px 13px;font-weight:900;box-shadow:0 4px 0 #d9d7f3}
+.hero{background:linear-gradient(120deg,#786be8,#a18df6);border-radius:28px;padding:22px;color:white;box-shadow:0 8px 0 #5548bd;position:relative;overflow:hidden}.hero h1{font-size:clamp(27px,6vw,42px);margin:0 0 6px}.hero p{font-size:17px;margin:0;max-width:650px;line-height:1.4}.mascot{position:absolute;right:16px;bottom:-10px;font-size:clamp(70px,16vw,120px);filter:drop-shadow(0 5px 0 #5747b8)}
+.section-title{font-size:23px;margin:22px 4px 12px;font-weight:1000}.profiles,.worlds,.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.profile,.world{border-radius:22px;padding:17px 12px;background:white;box-shadow:0 6px 0 #d6d8ef;text-align:center;min-height:140px;transition:transform .12s}.profile:active,.world:active,.choice:active,.bigbtn:active{transform:scale(.97)}.profile .emoji{font-size:45px}.profile strong{display:block;font-size:18px;margin-top:5px}.profile small{color:#71809f;font-weight:800}
+.world{min-height:185px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:3px solid transparent}.world .emoji{font-size:48px}.world strong{font-size:18px}.world small{font-weight:800;color:#74809b}.world.done{border-color:#70d8b7}
+.bar{height:12px;background:#e8eafa;border-radius:20px;overflow:hidden;margin:7px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#6edbb7,#ffd45e);width:0}
+.panel{background:#fff;border-radius:26px;padding:20px;box-shadow:0 7px 0 #d6d8ef;margin-top:14px}.screen{display:none}.screen.active{display:block}.back{background:#fff;border-radius:99px;padding:10px 15px;font-weight:900;box-shadow:0 4px 0 #d6d8ef;margin-bottom:12px}
+.question{font-size:clamp(24px,5vw,34px);font-weight:1000;text-align:center;line-height:1.2;margin:10px 0}.instruction{text-align:center;color:#647294;font-size:18px;font-weight:800;margin:5px 0 15px}.big-visual{text-align:center;font-size:clamp(65px,17vw,115px);min-height:125px;display:flex;align-items:center;justify-content:center;white-space:pre-wrap}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{background:#f1f3ff;border:3px solid #dfe2ff;border-radius:22px;min-height:92px;font-size:clamp(25px,6vw,36px);font-weight:1000;box-shadow:0 5px 0 #d9dcf6;padding:12px}.choice.correct{background:#d8ffed;border-color:#65d8af}.choice.wrong{background:#ffe1e8;border-color:#ff9db5}
+.feedback{text-align:center;font-size:22px;font-weight:1000;min-height:38px;margin:14px 0 5px}.bigbtn{display:block;width:100%;border-radius:20px;background:var(--yellow);padding:16px;font-size:20px;font-weight:1000;box-shadow:0 6px 0 #e6b83c;margin-top:12px}.secondary{background:#dff7ff;box-shadow:0 5px 0 #a9dce9}.smallnote{font-size:13px;color:#6f7c9c;text-align:center;margin-top:14px}.stars{color:#e6a900}.parentstat{background:#f3f5ff;border-radius:18px;padding:14px;margin:10px 0}.muted{color:#71809f;font-size:14px}.tag{display:inline-block;border-radius:99px;padding:5px 10px;background:#fff0bd;font-weight:900;font-size:12px;margin:3px}.meter{height:10px;background:#e5e8f8;border-radius:99px;overflow:hidden}.meter span{display:block;height:100%;background:#6edbb7}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hide{display:none!important}.input{width:100%;padding:13px;border:2px solid #dfe2ff;border-radius:14px;background:#fff;margin:6px 0 12px}.levelbox{background:#fff9df;border-radius:18px;padding:12px;margin:12px 0}
+@media(min-width:680px){.worlds{grid-template-columns:repeat(4,1fr)}.profiles{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,1fr)}}
+
+.activity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.activity-card{background:#fff;border-radius:22px;padding:16px 12px;text-align:center;box-shadow:0 6px 0 #d6d8ef;min-height:145px;border:3px solid transparent}
+.activity-card .emoji{font-size:42px}.activity-card strong{display:block;font-size:18px;margin:5px 0}.activity-card small{color:#71809f;font-weight:800}
+.drag-items,.drop-targets,.memory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.drag-item,.drop-target,.memory-card{border-radius:20px;min-height:82px;background:#f1f3ff;border:3px solid #dfe2ff;box-shadow:0 5px 0 #d9dcf6;font-size:30px;font-weight:1000;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;touch-action:manipulation}
+.drag-item{background:#fff3c7;cursor:grab}.drop-target{background:#e4f8ff;border-style:dashed;font-size:24px}.drop-target.over{border-color:#6edbb7;background:#d8ffed}
+.memory-card{min-height:95px;background:#786be8;color:white;font-size:36px}.memory-card.revealed,.memory-card.matched{background:#e5f8ee;color:#26345c;border-color:#70d8b7}.memory-card.matched{opacity:.7}
+.trace-wrap{background:#fff9df;border-radius:20px;padding:10px;text-align:center}.trace-guide{font-size:clamp(76px,20vw,140px);font-weight:1000;color:#d8d8e8;line-height:1.2;user-select:none;pointer-events:none}.trace-canvas{width:100%;max-width:560px;height:230px;background:white;border:3px dashed #b8bce8;border-radius:18px;touch-action:none;display:block;margin:0 auto}
+.activity-help{background:#fff5cc;border-radius:16px;padding:12px;font-weight:800;text-align:center;margin:10px 0}.activity-actions{display:flex;gap:10px;flex-wrap:wrap}.activity-actions button{flex:1;min-width:120px}
+@media(max-width:430px){.drag-items,.drop-targets{grid-template-columns:repeat(2,minmax(0,1fr))}.memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.drag-item,.drop-target{min-height:72px}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top"><div class="brand">🌈 Little Explorers</div><button class="pill" id="soundToggle" onclick="toggleSound()">🔊 Sound on</button></header>
+
 <section id="home" class="screen active">
- <div class="hero"><h1>Ready for an adventure?</h1><p>Play, discover and collect stars in a world made just for you!</p><div class="mascot">🦊</div></div>
+ <div class="hero"><h1>Adventure grows with you!</h1><p>Play, discover, practise new skills and unlock bigger challenges as you learn.</p><div class="mascot">🦊</div></div>
  <div class="section-title">Who's exploring today?</div><div class="profiles" id="profiles"></div>
  <button class="bigbtn secondary" onclick="addProfile()">＋ Add a little explorer</button>
- <div class="section-title">Explore the worlds</div><div class="worlds" id="worlds"></div>
- <button class="bigbtn" onclick="showParent()">👨‍👩‍👧 Parent dashboard</button>
- <p class="smallnote">Made for curious little minds • Play together and take breaks!</p>
+ <div class="section-title">Choose an adventure</div><div class="worlds" id="worlds"></div>
+
+ <div class="section-title">Play & practise</div>
+ <div class="activity-grid">
+  <button class="activity-card" onclick="startCountDrop()"><div class="emoji">🧺</div><strong>Count & Drop</strong><small>Count objects and drag the answer</small></button>
+  <button class="activity-card" onclick="startMemory()"><div class="emoji">🧠</div><strong>Memory Match</strong><small>Find the matching pairs</small></button>
+  <button class="activity-card" onclick="startTracing('letter')"><div class="emoji">✏️</div><strong>Trace Letters</strong><small>Draw letters with your finger</small></button>
+  <button class="activity-card" onclick="startTracing('number')"><div class="emoji">🔢</div><strong>Trace Numbers</strong><small>Practise writing numbers</small></button>
+ </div>
+
+ <button class="bigbtn" onclick="showParent()">👨‍👩‍👧 Grown-up dashboard</button>
+ <p class="smallnote">Each child has their own progress in each learning world. Play together and take breaks!</p>
 </section>
+
 <section id="game" class="screen">
  <button class="back" onclick="goHome()">← Home</button>
  <div class="panel">
-  <div class="pill" id="gameMeta">🌴 Number Jungle</div>
-  <div class="question" id="question">Let's play!</div><div class="instruction" id="instruction">Listen and choose.</div>
+  <div class="row"><div class="pill" id="gameMeta">🌴 Number Jungle</div><div class="pill" id="levelMeta">Stage 1</div></div>
+  <div class="bar"><span id="roundProgress" style="width:0%"></span></div>
+  <div class="question" id="question">Let's play!</div><div class="instruction" id="instruction">Listen, look and tap your answer.</div>
   <div class="big-visual" id="visual">🐒</div><div class="choices" id="choices"></div>
   <div class="feedback" id="feedback" aria-live="polite"></div>
   <button class="bigbtn hide" id="nextBtn" onclick="nextQuestion()">Next ⭐</button>
   <button class="bigbtn secondary" onclick="speakCurrent()">🔊 Hear it again</button>
  </div>
 </section>
+
 <section id="parent" class="screen">
  <button class="back" onclick="goHome()">← Home</button>
- <div class="hero"><h1>Grown-up corner</h1><p>A little peek at all the learning adventures.</p><div class="mascot">🦉</div></div>
- <div class="section-title">Explorer progress</div><div id="parentStats"></div>
+ <div class="hero"><h1>Grown-up corner</h1><p>See what each explorer is practising, what they are mastering and where they may need a little more support.</p><div class="mascot">🦉</div></div>
+ <div class="section-title">Learning progress</div><div id="parentStats"></div>
+ <div class="section-title">How progression works</div>
+ <div class="panel">
+  <p><b>Progress is skill-by-skill.</b> A child can be further ahead in numbers than in letters, for example. The age bands are approximate difficulty guides, not assessments of a child's overall development.</p>
+  <p><span class="tag">Keep practising</span> Fewer than 10 recent attempts, or accuracy below 80%.</p>
+  <p><span class="tag">Ready to advance</span> At least 10 recent attempts and 80% or better accuracy across those attempts.</p>
+  <p><span class="tag">Extra support</span> If accuracy is below 50% across recent attempts, the game recommends revisiting easier practice. It does not punish or remove earned stars.</p>
+  <p class="muted">A child's progress is saved in this browser on this device. It is not synced to other devices and the grown-up area is not password protected.</p>
+ </div>
+ <button class="bigbtn secondary" onclick="editChild()">✏️ Rename selected explorer</button>
  <button class="bigbtn secondary" onclick="resetProgress()">Reset all progress</button>
- <p class="smallnote">Progress is stored on this device in this browser. Reset cannot be undone.</p>
+ <p class="smallnote">Reset cannot be undone. Use this app with an adult nearby.</p>
 </section>
+
+<section id="activity" class="screen">
+ <button class="back" onclick="goHome()">← Home</button>
+ <div class="panel">
+  <div class="row"><div class="pill" id="activityTitle">🎮 Mini-game</div><div class="pill" id="activityStage">Explorer</div></div>
+  <div class="bar"><span id="activityProgress" style="width:0%"></span></div>
+  <div class="question" id="activityQuestion">Let's play!</div>
+  <div class="instruction" id="activityInstruction">Try your best!</div>
+  <div id="activityContent"></div>
+  <div class="feedback" id="activityFeedback" aria-live="polite"></div>
+  <button class="bigbtn hide" id="activityNext" onclick="activityNext()">Next ⭐</button>
+  <button class="bigbtn secondary" onclick="repeatActivityPrompt()">🔊 Hear it again</button>
+ </div>
+</section>
+
 </div>
+
 <script>
 const worlds=[
- {id:'numbers',name:'Number Jungle',emoji:'🌴',desc:'Count and match',color:'#d9f8e9'},
- {id:'letters',name:'Alphabet Adventure',emoji:'🔤',desc:'Letters and sounds',color:'#fff0bd'},
- {id:'animals',name:'Animal Kingdom',emoji:'🦁',desc:'Meet animal friends',color:'#ffe1e9'},
- {id:'shapes',name:'Color & Shape City',emoji:'🎨',desc:'Colours and shapes',color:'#e3e4ff'}
+ {id:'numbers',name:'Number Jungle',emoji:'🌴',desc:'Counting, number sense & maths',color:'#d9f8e9'},
+ {id:'letters',name:'Alphabet Adventure',emoji:'🔤',desc:'Letters, sounds & early reading',color:'#fff0bd'},
+ {id:'animals',name:'Animal Kingdom',emoji:'🦁',desc:'Animals, nature & discovery',color:'#ffe1e9'},
+ {id:'shapes',name:'Color & Shape City',emoji:'🎨',desc:'Colours, shapes, patterns & logic',color:'#e3e4ff'}
 ];
-const sets={
+const stages=[
+ {name:'Little Explorer',age:'Approx. 3–4',emoji:'🌱'},
+ {name:'Curious Explorer',age:'Approx. 4–5',emoji:'🌼'},
+ {name:'Clever Explorer',age:'Approx. 5–6',emoji:'🌟'},
+ {name:'Super Explorer',age:'Approx. 6–7',emoji:'🚀'}
+];
+// Questions are grouped by world and stage. Correct answers are deliberately short and child-friendly.
+const bank={
  numbers:[
-  {q:'How many apples can you see?',v:'🍎 🍎 🍎',opts:['2','3','4','5'],a:'3',say:'How many apples can you see? Count them: one, two, three.'},
-  {q:'Find the number TWO!',v:'🐸 🐸',opts:['1','2','3','4'],a:'2',say:'Find the number two.'},
-  {q:'Which group has ONE star?',v:'⭐',opts:['⭐','⭐⭐','⭐⭐⭐','⭐⭐⭐⭐'],a:'⭐',say:'Which group has one star?'},
-  {q:'Count the little fish!',v:'🐠 🐠 🐠 🐠',opts:['2','3','4','5'],a:'4',say:'Count the little fish.'},
-  {q:'What comes after 2?',v:'1  2  ?',opts:['1','3','4','5'],a:'3',say:'What number comes after two?'}
+ [
+  ['How many apples can you see?','🍎 🍎 🍎',['2','3','4','5'],'3','Count the apples: one, two, three.'],
+  ['Find the number TWO!','🐸 🐸',['1','2','3','4'],'2','Find the number two.'],
+  ['Which group has one star?','⭐',['⭐','⭐⭐','⭐⭐⭐','⭐⭐⭐⭐'],'⭐','Which group has one star?'],
+  ['Count the fish!','🐠 🐠 🐠 🐠',['2','3','4','5'],'4','Count the little fish.'],
+  ['What comes after 2?','1  2  ?',['1','3','4','5'],'3','What number comes after two?']
+ ],
+ [
+  ['Count the butterflies.','🦋 🦋 🦋 🦋 🦋',['4','5','6','7'],'5','Count the five butterflies.'],
+  ['Which number is bigger?','3   or   7',['3','7','5','1'],'7','Which number is bigger, three or seven?'],
+  ['What comes before 10?','?  10',['8','9','11','12'],'9','What number comes before ten?'],
+  ['You have 2 apples and get 1 more. How many?','🍎 🍎  +  🍎',['2','3','4','5'],'3','Two apples and one more makes how many?'],
+  ['Which group has the most?','🐞🐞   🐞🐞🐞🐞',['2','3','4','1'],'4','Which group has the most ladybugs?']
+ ],
+ [
+  ['What is 4 + 3?','4  +  3  =  ?',['6','7','8','9'],'7','Four plus three equals what?'],
+  ['What is 9 − 2?','9  −  2  =  ?',['6','7','8','5'],'7','Nine take away two equals what?'],
+  ['Fill the pattern: 2, 4, 6, __','2  •  4  •  6  •  ?',['7','8','9','10'],'8','What number comes next: two, four, six?'],
+  ['Which number is the smallest?','6   2   9',['6','2','9','12'],'2','Which number is the smallest?'],
+  ['There are 5 birds. 2 fly away. How many stay?','🐦🐦🐦🐦🐦  →  🐦🐦 fly away',['2','3','4','5'],'3','Five birds, two fly away. How many stay?']
+ ],
+ [
+  ['What is 8 + 6?','8  +  6  =  ?',['12','13','14','15'],'14','Eight plus six equals what?'],
+  ['What is 15 − 7?','15  −  7  =  ?',['7','8','9','10'],'8','Fifteen take away seven equals what?'],
+  ['Complete the pattern: 5, 10, 15, __','5  •  10  •  15  •  ?',['18','20','21','25'],'20','What comes next when we count by fives?'],
+  ['Mia has 12 shells. She finds 4 more. How many now?','🐚 12  +  4',['14','15','16','17'],'16','Twelve shells and four more makes how many?'],
+  ['Which number is even?','Choose an even number.',['13','15','18','21'],'18','Which number is even?']
+ ]
  ],
  letters:[
-  {q:'Which letter does APPLE start with?',v:'🍎',opts:['A','B','C','D'],a:'A',say:'Apple starts with which letter?'},
-  {q:'Find the letter B!',v:'🦋',opts:['D','B','A','C'],a:'B',say:'Find the letter B.'},
-  {q:'Which one starts with M?',v:'🌙',opts:['S','M','T','P'],a:'M',say:'Moon starts with which letter?'},
-  {q:'Find the first letter in SUN.',v:'☀️',opts:['S','A','N','U'],a:'S',say:'Find the first letter in sun.'},
-  {q:'Which letter comes first in CAT?',v:'🐱',opts:['T','A','C','B'],a:'C',say:'Which letter comes first in cat?'}
+ [
+  ['Which letter does APPLE start with?','🍎',['A','B','C','D'],'A','Apple starts with which letter?'],
+  ['Find the letter B!','🦋',['D','B','A','C'],'B','Find the letter B.'],
+  ['Which one starts with M?','🌙',['S','M','T','P'],'M','Moon starts with which letter?'],
+  ['Find the first letter in SUN.','☀️',['S','A','N','U'],'S','Find the first letter in sun.'],
+  ['Which letter comes first in CAT?','🐱',['T','A','C','B'],'C','Which letter comes first in cat?']
+ ],
+ [
+  ['Which letter makes the first sound in FISH?','🐟',['F','S','M','T'],'F','Fish starts with the F sound.'],
+  ['Which word starts with the same sound as BALL?','⚽',['dog','bear','sun','cat'],'bear','Which word starts with the same sound as ball?'],
+  ['Find the lowercase letter g.','g',['q','g','p','b'],'g','Find the lowercase letter g.'],
+  ['Which letter comes after H?','G  H  ?',['F','I','J','K'],'I','Which letter comes after H?'],
+  ['Which word rhymes with CAT?','🐱',['sun','hat','dog','bed'],'hat','Which word rhymes with cat?']
+ ],
+ [
+  ['Choose the word that starts with sh.','🐚',['ship','chip','sip','tip'],'ship','Which word starts with the sh sound?'],
+  ['Which word rhymes with LIGHT?','💡',['late','night','let','lot'],'night','Which word rhymes with light?'],
+  ['Put these letters in order to make a word: C A T','🐱',['ACT','CAT','TAC','CTA'],'CAT','Put the letters in order to make cat.'],
+  ['Which word has 3 sounds?','Listen to the words.',['sun','at','I','me'],'sun','Sun has three sounds: s, u, n.'],
+  ['Choose the missing letter: D _ G','🐶',['a','o','e','i'],'o','Which letter makes the word dog?']
+ ],
+ [
+  ['Which sentence is written correctly?','📖',['the dog runs.','The dog runs.','the Dog runs','The dog runs'],'The dog runs.','Choose the sentence that starts with a capital letter and ends with a period.'],
+  ['What is the opposite of BEGIN?','🏁',['start','open','finish','first'],'finish','What is the opposite of begin?'],
+  ['Which word has the long a sound?','🔤',['cap','cake','cat','can'],'cake','Which word has the long a sound?'],
+  ['Choose the word that completes this sentence: The birds ___.','🐦',['fly','blue','soft','quickly'],'fly','The birds fly. Which word completes the sentence?'],
+  ['Which word is a describing word?','🌈',['jump','beautiful','run','sing'],'beautiful','Which word describes something?']
+ ]
  ],
  animals:[
-  {q:'Which animal says MOO?',v:'🐮',opts:['🐮','🐱','🐤','🐶'],a:'🐮',say:'Which animal says moo?'},
-  {q:'Who lives in the ocean?',v:'🌊',opts:['🦁','🐟','🐘','🐓'],a:'🐟',say:'Who lives in the ocean?'},
-  {q:'Which animal is very tall?',v:'🦒',opts:['🐸','🐭','🦒','🐢'],a:'🦒',say:'Which animal is very tall?'},
-  {q:'Which animal hops?',v:'🐰',opts:['🐰','🐍','🐠','🐌'],a:'🐰',say:'Which animal hops?'},
-  {q:'Find the baby chick!',v:'🐣',opts:['🐻','🐣','🐬','🐸'],a:'🐣',say:'Find the baby chick.'}
+ [
+  ['Which animal says MOO?','🐮',['🐮','🐱','🐤','🐶'],'🐮','Which animal says moo?'],
+  ['Who lives in the ocean?','🌊',['🦁','🐟','🐘','🐓'],'🐟','Which animal lives in the ocean?'],
+  ['Which animal is very tall?','🦒',['🐸','🐭','🦒','🐢'],'🦒','Which animal is very tall?'],
+  ['Which animal hops?','🐰',['🐰','🐍','🐠','🐌'],'🐰','Which animal hops?'],
+  ['Find the baby chick!','🐣',['🐻','🐣','🐬','🐸'],'🐣','Find the baby chick.']
+ ],
+ [
+  ['Which animal has feathers?','🪶',['🐍','🐦','🐸','🐟'],'🐦','Which animal has feathers?'],
+  ['Where does a polar bear live?','🐻‍❄️',['desert','rainforest','Arctic','ocean'],'Arctic','A polar bear lives in the Arctic.'],
+  ['Which animal is a mammal?','🐾',['🐬','🐸','🐢','🐟'],'🐬','A dolphin is a mammal.'],
+  ['What do caterpillars become?','🐛',['frogs','butterflies','birds','fish'],'butterflies','What does a caterpillar become?'],
+  ['Which animal is nocturnal?','🌙',['owl','cow','chicken','butterfly'],'owl','An owl is often awake at night.']
+ ],
+ [
+  ['What do plants need to make food?','🌱',['sunlight','sand only','rocks','plastic'],'sunlight','Plants use sunlight to help make their food.'],
+  ['Which habitat is hottest and driest?','🏜️',['Arctic','desert','pond','forest'],'desert','Which habitat is hot and dry?'],
+  ['What is a group of wolves called?','🐺',['flock','school','pack','herd'],'pack','A group of wolves is called a pack.'],
+  ['Which animal is an amphibian?','💧',['frog','eagle','horse','shark'],'frog','A frog is an amphibian.'],
+  ['What do bees collect from flowers?','🐝',['stones','nectar','leaves','snow'],'nectar','Bees collect nectar from flowers.']
+ ],
+ [
+  ['Which food chain makes sense?','🌿',['grass → rabbit → fox','fox → grass → rabbit','rabbit → fox → grass','grass → fox → rabbit'],'grass → rabbit → fox','Grass can feed a rabbit, and a fox can eat a rabbit.'],
+  ['Why do many birds migrate?','🕊️',['to find food and warmer places','to grow feathers','to change colour','to sleep all year'],'to find food and warmer places','Many birds migrate to find food and suitable weather.'],
+  ['Which is an example of camouflage?','🦎',['a green insect blending into leaves','a bird singing','a fish swimming','a bear sleeping'],'a green insect blending into leaves','Camouflage helps an animal blend into its surroundings.'],
+  ['What happens when a habitat is damaged?','🌳',['animals may lose food and shelter','all animals grow bigger','nothing changes','all plants become animals'],'animals may lose food and shelter','Damaged habitats can take away food and shelter.'],
+  ['Which animal is an invertebrate?','🪸',['octopus','rabbit','eagle','snake'],'octopus','An octopus has no backbone, so it is an invertebrate.']
+ ]
  ],
  shapes:[
-  {q:'Find the RED shape!',v:'🔺 🔵 🟩',opts:['🔴','🔵','🟡','🟢'],a:'🔴',say:'Find the red shape.'},
-  {q:'Which one is a CIRCLE?',v:'⚪',opts:['🔺','🟥','⚪','⭐'],a:'⚪',say:'Which one is a circle?'},
-  {q:'Find the BLUE object!',v:'🌈',opts:['🍋','🫐','🍓','🥕'],a:'🫐',say:'Find the blue object.'},
-  {q:'How many sides does a triangle have?',v:'🔺',opts:['2','3','4','5'],a:'3',say:'How many sides does a triangle have?'},
-  {q:'Which shape has four equal sides?',v:'🟦',opts:['⚪','🔺','🟦','⭐'],a:'🟦',say:'Which shape has four equal sides?'}
+ [
+  ['Find the RED shape!','🔺 🔵 🟩',['🔴','🔵','🟡','🟢'],'🔴','Find the red shape.'],
+  ['Which one is a CIRCLE?','⚪',['🔺','🟥','⚪','⭐'],'⚪','Which one is a circle?'],
+  ['Find the BLUE object!','🌈',['🍋','🫐','🍓','🥕'],'🫐','Find the blue object.'],
+  ['How many sides does a triangle have?','🔺',['2','3','4','5'],'3','How many sides does a triangle have?'],
+  ['Which shape has four equal sides?','🟦',['⚪','🔺','🟦','⭐'],'🟦','Which shape has four equal sides?']
+ ],
+ [
+  ['What comes next? 🔴 🔵 🔴 🔵 __','Pattern time!',['🔴','🔵','🟢','🟡'],'🔴','What comes next in the pattern?'],
+  ['Which shape has no corners?','⭕',['square','triangle','circle','rectangle'],'circle','Which shape has no corners?'],
+  ['Which object is the longest?','📏',['pencil','short crayon','tiny stick','button'],'pencil','Which object is the longest?'],
+  ['Sort the fruit into the right group.','🍎 🍌 🥕',['fruit: apple and banana','fruit: carrot only','fruit: apple and carrot','fruit: all three'],'fruit: apple and banana','Which two are fruits?'],
+  ['How many corners does a rectangle have?','▭',['2','3','4','5'],'4','How many corners does a rectangle have?']
+ ],
+ [
+  ['Complete the pattern: ▲ ▲ ● ▲ ▲ ● __','🧩',['▲','●','■','★'],'▲','The pattern repeats two triangles and one circle.'],
+  ['Which shape has 6 sides?','⬡',['pentagon','hexagon','triangle','octagon'],'hexagon','A hexagon has six sides.'],
+  ['If you turn a square, does it become a different shape?','🔲',['yes','no','it becomes a circle','it disappears'],'no','A square is still a square when it is turned.'],
+  ['Which is the odd one out?','🍎 🍌 🚗 🍇',['apple','banana','car','grapes'],'car','Which one is not a fruit?'],
+  ['A shape has 4 equal sides and 4 corners. What is it?','◻️',['circle','triangle','square','oval'],'square','What shape has four equal sides and four corners?']
+ ],
+ [
+  ['A pattern adds 3 each time: 2, 5, 8, __','🔢',['10','11','12','13'],'11','What comes next when we add three each time?'],
+  ['Which fraction means one half?','🍕',['1/2','1/3','1/4','2/3'],'1/2','Which fraction means one half?'],
+  ['A rectangle is 4 units long and 2 wide. What is its perimeter?','▭',['6','8','10','12'],'12','Add all the sides: four plus two plus four plus two.'],
+  ['Which object is most likely to hold 1 litre?','🧃',['small juice box','water bottle','bathtub','spoon'],'water bottle','Which object might hold about one litre?'],
+  ['A shape has 3 sides. How many corners does it have?','🔺',['2','3','4','6'],'3','A triangle has three sides and three corners.']
+ ]
  ]
 };
-const defaultProfiles=[{id:'p1',name:'Explorer 1',emoji:'🦊',stars:0,done:0,history:[]},{id:'p2',name:'Explorer 2',emoji:'🐻',stars:0,done:0,history:[]},{id:'p3',name:'Explorer 3',emoji:'🐼',stars:0,done:0,history:[]}];
-let data=load(),current=null,worldId=null,questions=[],qi=0,answered=false,sound=true;
-function load(){try{return JSON.parse(localStorage.getItem('littleExplorers_v1'))||{profiles:defaultProfiles,active:null,completed:{}}}catch(e){return {profiles:defaultProfiles,active:null,completed:{}}}}
-function save(){localStorage.setItem('littleExplorers_v1',JSON.stringify(data))}
+const defaultProfiles=[
+ {id:'p1',name:'Explorer 1',emoji:'🦊',stars:0,done:0,history:[],skills:{}},
+ {id:'p2',name:'Explorer 2',emoji:'🐻',stars:0,done:0,history:[],skills:{}},
+ {id:'p3',name:'Explorer 3',emoji:'🐼',stars:0,done:0,history:[],skills:{}}
+];
+let data=load(),current=null,worldId=null,questions=[],qi=0,answered=false,sound=true,roundResults=[];
+function load(){
+ try{
+  let d=JSON.parse(localStorage.getItem('littleExplorers_v2'));
+  if(!d){let old=JSON.parse(localStorage.getItem('littleExplorers_v1'));if(old&&old.profiles){d=old;d.profiles.forEach(p=>{p.skills=p.skills||{};p.history=p.history||[]})}}
+  return d||{profiles:defaultProfiles,active:null};
+ }catch(e){return {profiles:defaultProfiles,active:null}}
+}
+function save(){try{localStorage.setItem('littleExplorers_v2',JSON.stringify(data))}catch(e){alert('This browser could not save progress. Please check storage settings.')}}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function skill(p,id){p.skills=p.skills||{};p.skills[id]=p.skills[id]||{level:0,attempts:[],mastered:[]};return p.skills[id]}
+function recentAccuracy(s){let a=s.attempts.slice(-10);return a.length?Math.round(100*a.filter(x=>x.correct).length/a.length):0}
+function levelStatus(s){
+ let recent=s.attempts.slice(-10),acc=recentAccuracy(s);
+ if(recent.length>=10&&acc>=80&&s.level<3)return 'Ready to advance';
+ if(recent.length>=10&&acc<50)return 'Extra support may help';
+ if(s.level===3&&recent.length>=10&&acc>=80)return 'Stage mastered';
+ return 'Keep practising';
+}
 function render(){renderProfiles();renderWorlds()}
-function renderProfiles(){let el=document.getElementById('profiles');el.innerHTML='';data.profiles.forEach(p=>{let b=document.createElement('button');b.className='profile';b.innerHTML=`<div class="emoji">${p.emoji}</div><strong>${esc(p.name)}</strong><small>⭐ ${p.stars} · ${p.done} games</small>`;b.onclick=()=>{data.active=p.id;save();current=p;renderWorlds();speak('Hello '+p.name+'! Which world shall we explore?');};el.appendChild(b)})}
-function renderWorlds(){let el=document.getElementById('worlds');el.innerHTML='';worlds.forEach(w=>{let done=data.profiles.reduce((n,p)=>n+(p.history||[]).filter(h=>h.world===w.id).length,0);let b=document.createElement('button');b.className='world '+(done?'done':'');b.style.background=w.color;b.innerHTML=`<div class="emoji">${w.emoji}</div><strong>${w.name}</strong><small>${w.desc}</small><small>⭐ ${done} adventures played</small>`;b.onclick=()=>startWorld(w.id);el.appendChild(b)})}
-function addProfile(){let name=prompt('What is your explorer’s name?');if(!name||!name.trim())return;let emojis=['🦄','🐸','🐯','🐧','🐨','🐙'];let emoji=emojis[data.profiles.length%emojis.length];data.profiles.push({id:'p'+Date.now(),name:name.trim().slice(0,18),emoji,stars:0,done:0,history:[]});save();renderProfiles();speak('Welcome, '+name+'!')}
-function startWorld(id){if(!data.active){speak('First, choose your explorer.');alert('Please tap a child profile first!');return}current=data.profiles.find(p=>p.id===data.active);worldId=id;questions=[...sets[id]].sort(()=>Math.random()-.5);qi=0;show('game');showQuestion()}
-function showQuestion(){answered=false;let q=questions[qi];document.getElementById('gameMeta').textContent=worlds.find(w=>w.id===worldId).emoji+' '+worlds.find(w=>w.id===worldId).name+' · '+(qi+1)+' of '+questions.length;document.getElementById('question').textContent=q.q;document.getElementById('instruction').textContent='Listen, look and tap your answer!';document.getElementById('visual').textContent=q.v;document.getElementById('feedback').textContent='';document.getElementById('nextBtn').classList.add('hide');let box=document.getElementById('choices');box.innerHTML='';[...q.opts].sort(()=>Math.random()-.5).forEach(o=>{let b=document.createElement('button');b.className='choice';b.textContent=o;b.onclick=()=>answer(b,o,q);box.appendChild(b)});speak(q.say||q.q)}
-function answer(btn,opt,q){if(answered)return;answered=true;let good=opt===q.a;document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b.textContent===q.a)b.classList.add('correct')});if(good){document.getElementById('feedback').textContent=['Amazing! ⭐','You did it! 🎉','Great exploring! 🌈'][Math.floor(Math.random()*3)];beep(true);speak('Hooray! That is right! Great job!');current.stars+=1;}else{btn.classList.add('wrong');document.getElementById('feedback').textContent='Good try! Let’s learn together 💛';beep(false);speak('Good try! The answer is '+q.a+'. Let’s try another one.')}current.done+=1;current.history=current.history||[];current.history.push({world:worldId,correct:good,when:new Date().toISOString()});save();document.getElementById('nextBtn').textContent=qi===questions.length-1?'Finish adventure 🏆':'Next adventure ⭐';document.getElementById('nextBtn').classList.remove('hide')}
-function nextQuestion(){if(qi<questions.length-1){qi++;showQuestion()}else{let name=current.name;document.getElementById('question').textContent='Adventure complete!';document.getElementById('instruction').textContent='You explored and learned something new.';document.getElementById('visual').textContent='🏆🌟🎉';document.getElementById('choices').innerHTML=`<div class="parentstat" style="grid-column:1/-1;text-align:center">Wonderful work, ${esc(name)}!<br>⭐ Stars collected: ${questions.length}</div>`;document.getElementById('feedback').textContent='You are a super explorer!';document.getElementById('nextBtn').textContent='Back to worlds';document.getElementById('nextBtn').onclick=()=>{document.getElementById('nextBtn').onclick=nextQuestion;goHome()};document.getElementById('nextBtn').classList.remove('hide');speak('Adventure complete! You are a super explorer!')}}
-function goHome(){render();show('home');speak('Welcome back to Little Explorers!')}
-function showParent(){let el=document.getElementById('parentStats');el.innerHTML='';data.profiles.forEach(p=>{let counts={};(p.history||[]).forEach(h=>counts[h.world]=(counts[h.world]||0)+1);let div=document.createElement('div');div.className='parentstat';div.innerHTML=`<strong>${p.emoji} ${esc(p.name)}</strong><br>⭐ ${p.stars} stars · ${p.done} questions tried<br><small>${worlds.map(w=>w.name+': '+(counts[w.id]||0)).join(' · ')}</small>`;el.appendChild(div)});show('parent')}
-function resetProgress(){if(!confirm('Reset stars and activity history for every explorer on this device?'))return;data.profiles.forEach(p=>{p.stars=0;p.done=0;p.history=[]});save();showParent();speak('Progress has been reset.')}
-function speakCurrent(){let q=questions[qi];if(q)speak(q.say||q.q)}
-function speak(text){if(!sound||!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.rate=.86;u.pitch=1.12;u.lang='en-CA';speechSynthesis.speak(u)}
+function renderProfiles(){
+ let el=document.getElementById('profiles');el.innerHTML='';
+ data.profiles.forEach(p=>{let b=document.createElement('button');b.className='profile';b.innerHTML=`<div class="emoji">${p.emoji}</div><strong>${esc(p.name)}</strong><small>⭐ ${p.stars||0} · ${p.done||0} tries</small>`;b.onclick=()=>{data.active=p.id;current=p;save();renderProfiles();speak('Hello '+p.name+'! Choose a world to explore.');};el.appendChild(b)});
+}
+function renderWorlds(){
+ let el=document.getElementById('worlds');el.innerHTML='';
+ worlds.forEach(w=>{
+  let b=document.createElement('button');b.className='world';b.style.background=w.color;
+  let p=data.profiles.find(x=>x.id===data.active),s=p?skill(p,w.id):{level:0,attempts:[]};
+  let level=p?stages[s.level]:stages[0],acc=p?recentAccuracy(s):0,tries=p?s.attempts.length:0;
+  b.innerHTML=`<div class="emoji">${w.emoji}</div><strong>${w.name}</strong><small>${w.desc}</small><span class="tag">${level.emoji} ${level.name}</span><small>${tries} tries · ${acc}% recent accuracy</small>`;
+  b.onclick=()=>startWorld(w.id);el.appendChild(b);
+ });
+}
+function addProfile(){
+ let name=prompt('What is your explorer’s name?');if(!name||!name.trim())return;
+ let emojis=['🦄','🐸','🐯','🐧','🐨','🐙','🐵','🐢'];data.profiles.push({id:'p'+Date.now(),name:name.trim().slice(0,18),emoji:emojis[data.profiles.length%emojis.length],stars:0,done:0,history:[],skills:{}});save();render();speak('Welcome, '+name+'!');
+}
+function startWorld(id){
+ if(!data.active){alert('Please choose a child profile first!');speak('First, choose your explorer.');return}
+ current=data.profiles.find(p=>p.id===data.active);worldId=id;
+ let s=skill(current,id),level=s.level||0;
+ questions=[...bank[id][level]].sort(()=>Math.random()-.5);qi=0;roundResults=[];show('game');showQuestion();
+}
+function showQuestion(){
+ answered=false;questionWrongTries=0;let q=questions[qi],w=worlds.find(x=>x.id===worldId),s=skill(current,worldId),level=s.level||0;
+ document.getElementById('gameMeta').textContent=w.emoji+' '+w.name;
+ document.getElementById('levelMeta').textContent=stages[level].emoji+' '+stages[level].name+' · '+stages[level].age;
+ document.getElementById('roundProgress').style.width=(qi/questions.length*100)+'%';
+ document.getElementById('question').textContent=q[0];document.getElementById('instruction').textContent='Listen, look and tap your answer!';
+ document.getElementById('visual').textContent=q[1];document.getElementById('feedback').textContent='';
+ document.getElementById('nextBtn').classList.add('hide');
+ let box=document.getElementById('choices');box.innerHTML='';
+ [...q[2]].sort(()=>Math.random()-.5).forEach(o=>{let b=document.createElement('button');b.className='choice';b.textContent=o;b.onclick=()=>answer(b,o,q);box.appendChild(b)});
+ speak(q[4]||q[0]);
+}
+function answer(btn,opt,q){
+ if(answered)return;
+ let good=opt===q[3];
+ if(!good && questionWrongTries===0){
+  questionWrongTries++;
+  btn.classList.add('wrong');btn.disabled=true;
+  document.getElementById('feedback').textContent='Not quite — have another try! 💛';
+  speak('Good try! Have another go. You can do it!');
+  beep(false);
+  return;
+ }
+ answered=true;
+ document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b.textContent===q[3])b.classList.add('correct')});
+ if(good){
+  document.getElementById('feedback').textContent=questionWrongTries?'You got it on your second try! ⭐':'Amazing! ⭐';
+  beep(true);speak(questionWrongTries?'You got it! Well done for trying again!':'Hooray! That is right! Great job!');
+  current.stars=(current.stars||0)+1;
+ }else{
+  btn.classList.add('wrong');
+  document.getElementById('feedback').textContent='That was a tricky one! The answer is '+q[3]+'. Let’s keep learning 💛';
+  beep(false);speak('That was a tricky one. The answer is '+q[3]+'. Let’s keep learning.');
+ }
+ let s=skill(current,worldId);
+ roundResults.push(good);
+ current.done=(current.done||0)+1;s.attempts.push({correct:good,when:new Date().toISOString(),retried:questionWrongTries>0});
+ current.history=current.history||[];current.history.push({world:worldId,correct:good,level:s.level||0,when:new Date().toISOString()});
+ save();renderProfiles();
+ document.getElementById('roundProgress').style.width=((qi+1)/questions.length*100)+'%';
+ document.getElementById('nextBtn').textContent=qi===questions.length-1?'See my adventure results 🏆':'Next ⭐';
+ document.getElementById('nextBtn').classList.remove('hide');
+}
+function nextQuestion(){
+ if(qi<questions.length-1){qi++;showQuestion();return}
+ finishRound();
+}
+function finishRound(){
+ let s=skill(current,worldId),w=worlds.find(x=>x.id===worldId),correct=roundResults.filter(Boolean).length,acc=Math.round(correct/questions.length*100);
+ let oldLevel=s.level||0,advanced=false;
+ // A promotion requires at least 10 recent attempts and >=80% accuracy across the most recent 10.
+ let recent=s.attempts.slice(-10),recentAcc=recent.length?recent.filter(x=>x.correct).length/recent.length*100:0;
+ if(recent.length>=10&&recentAcc>=80&&oldLevel<3){s.level=oldLevel+1;advanced=true;s.mastered=s.mastered||[];if(!s.mastered.includes(oldLevel))s.mastered.push(oldLevel)}
+ save();
+ document.getElementById('question').textContent=advanced?'You unlocked a new stage!':'Adventure complete!';
+ document.getElementById('instruction').textContent=advanced?'Your practice is paying off. A bigger challenge is ready!':'Every adventure helps your brain grow. Keep going!';
+ document.getElementById('visual').textContent=advanced?'🚀🌟🎉':'🏆🌈⭐';
+ document.getElementById('choices').innerHTML=`<div class="parentstat" style="grid-column:1/-1;text-align:center"><div style="font-size:25px">${esc(current.name)}, amazing work!</div><p>⭐ ${correct} out of ${questions.length} correct (${acc}%)</p><p>${advanced?'🎉 You are ready for '+stages[s.level].name+'!': 'You are practising '+stages[oldLevel].name+'.'}</p><p class="muted">Recent skill accuracy: ${recent.length}/10 attempts counted · ${Math.round(recentAcc)}%</p></div>`;
+ document.getElementById('feedback').textContent=advanced?'A new adventure level is waiting!':'You are a super explorer!';
+ document.getElementById('nextBtn').textContent='Back to worlds';document.getElementById('nextBtn').onclick=()=>{document.getElementById('nextBtn').onclick=nextQuestion;goHome()};document.getElementById('nextBtn').classList.remove('hide');
+ speak(advanced?'Fantastic! You unlocked the next stage!':'Adventure complete! You are a super explorer!');
+}
+function goHome(){document.getElementById('nextBtn').onclick=nextQuestion;render();show('home')}
+function showParent(){
+ let el=document.getElementById('parentStats');el.innerHTML='';
+ data.profiles.forEach(p=>{
+  let div=document.createElement('div');div.className='parentstat';
+  let rows=worlds.map(w=>{
+   let s=skill(p,w.id),lv=s.level||0,tries=s.attempts.length,acc=recentAccuracy(s),status=levelStatus(s);
+   let mastered=s.mastered||[];
+   return `<div class="levelbox"><div class="row"><b>${w.emoji} ${w.name}</b><span class="tag">${stages[lv].name}</span></div><div class="muted">${stages[lv].age} difficulty guide · ${tries} total attempts</div><div class="row" style="margin-top:8px"><span><b>${acc}%</b> recent accuracy</span><span class="muted">${Math.min(tries,10)}/10 recent attempts</span></div><div class="meter"><span style="width:${acc}%"></span></div><div class="muted">${status}${mastered.length?' · '+mastered.length+' earlier stage(s) mastered':''}</div></div>`;
+  }).join('');
+  div.innerHTML=`<div style="font-size:21px;font-weight:1000">${p.emoji} ${esc(p.name)}</div><div class="muted">⭐ ${p.stars||0} stars · ${p.done||0} questions answered</div>${rows}`;
+  el.appendChild(div);
+ });
+ show('parent');
+}
+function editChild(){
+ let p=data.profiles.find(x=>x.id===data.active);if(!p){alert('Choose an explorer on the home screen first.');return}
+ let name=prompt('Update this explorer’s name:',p.name);if(name&&name.trim()){p.name=name.trim().slice(0,18);save();showParent();renderProfiles()}
+}
+function resetProgress(){
+ if(!confirm('Reset stars, attempts and learning stages for every explorer on this device?'))return;
+ data.profiles.forEach(p=>{p.stars=0;p.done=0;p.history=[];p.skills={}});save();showParent();render();speak('Progress has been reset.');
+}
+function speakCurrent(){let q=questions[qi];if(q)speak(q[4]||q[0])}
+function speak(t){if(!sound||!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.rate=.86;u.pitch=1.12;u.lang='en-CA';speechSynthesis.speak(u)}
 function toggleSound(){sound=!sound;document.getElementById('soundToggle').textContent=sound?'🔊 Sound on':'🔇 Sound off';if(!sound&&'speechSynthesis'in window)speechSynthesis.cancel()}
 function beep(ok){if(!sound)return;try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.value=ok?660:220;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.22);o.start();o.stop(c.currentTime+.23)}catch(e){}}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+// VERSION 3 INTERACTIVE ACTIVITIES
+let activityMode='',activityRound=0,activityScore=0,activityTotal=0,activityPrompt='',memoryDeck=[],memoryFirst=null,memoryLock=false,memoryMoves=0,traceTarget='',traceKind='',traceCanvas=null,traceCtx=null,traceDrawing=false,traceHasInk=false;
+const countSets=[
+ {items:['🍎','🍎','🍎'],answer:'3',options:['2','3','4','5']},
+ {items:['🐟','🐟','🐟','🐟','🐟'],answer:'5',options:['3','4','5','6']},
+ {items:['⭐','⭐','⭐','⭐','⭐','⭐','⭐'],answer:'7',options:['5','6','7','8']},
+ {items:['🐸','🐸','🐸','🐸'],answer:'4',options:['2','3','4','5']},
+ {items:['🦋','🦋','🦋','🦋','🦋','🦋'],answer:'6',options:['4','5','6','7']}
+];
+function requireExplorer(){if(!data.active){alert('Please choose a child profile first!');return false}current=data.profiles.find(p=>p.id===data.active);return !!current}
+function activityScreen(title,stageText,question,instruction,prompt){
+ show('activity');document.getElementById('activityTitle').textContent=title;document.getElementById('activityStage').textContent=stageText;
+ document.getElementById('activityQuestion').textContent=question;document.getElementById('activityInstruction').textContent=instruction;
+ document.getElementById('activityContent').innerHTML='';document.getElementById('activityFeedback').textContent='';
+ document.getElementById('activityNext').classList.add('hide');activityPrompt=prompt||question;speak(activityPrompt);
+}
+function activitySkill(world){return skill(current,world)}
+function recordActivity(world,correct){
+ let s=activitySkill(world);s.attempts.push({correct:!!correct,when:new Date().toISOString(),activity:true});
+ current.done=(current.done||0)+1;current.history=current.history||[];current.history.push({world,correct:!!correct,level:s.level||0,activity:true,when:new Date().toISOString()});
+ if(correct)current.stars=(current.stars||0)+1;save();renderProfiles();
+}
+function startCountDrop(){
+ if(!requireExplorer())return;activityMode='count';activityRound=0;activityScore=0;activityTotal=5;showCountDrop();
+}
+function showCountDrop(){
+ const item=countSets[activityRound%countSets.length],stage=stages[skill(current,'numbers').level||0];countWrongTries=0;
+ activityScreen('🧺 Count & Drop',stage.name,'How many can you count?','Drag the number into the basket — or tap it.',`Count the objects. Drag the correct number into the basket.`);
+ document.getElementById('activityProgress').style.width=(activityRound/activityTotal*100)+'%';
+ const content=document.getElementById('activityContent');
+ let objects=item.items.join(' ');
+ content.innerHTML=`<div class="big-visual" style="font-size:54px;min-height:100px">${objects}</div><div class="activity-help">🧺 Drop the number here!</div><div class="drop-target" id="basket" aria-label="Answer basket">🧺 Drop answer</div><div class="drag-items" id="numberOptions"></div>`;
+ const opts=[...item.options].sort(()=>Math.random()-.5),holder=document.getElementById('numberOptions');
+ opts.forEach(n=>{let b=document.createElement('button');b.className='drag-item';b.textContent=n;b.draggable=true;b.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',n));b.addEventListener('click',()=>checkCount(n,item.answer));holder.appendChild(b)});
+ const basket=document.getElementById('basket');basket.addEventListener('dragover',e=>{e.preventDefault();basket.classList.add('over')});basket.addEventListener('dragleave',()=>basket.classList.remove('over'));basket.addEventListener('drop',e=>{e.preventDefault();basket.classList.remove('over');checkCount(e.dataTransfer.getData('text/plain'),item.answer)});
+}
+function checkCount(choice,answer){
+ if(document.getElementById('activityNext').classList.contains('hide')===false)return;
+ const good=choice===answer;
+ if(!good && countWrongTries===0){
+  countWrongTries++;
+  document.getElementById('activityFeedback').textContent='Almost! Have another try. 💛';
+  document.getElementById('basket').textContent='🧺 Try another number';
+  speak('Almost! Have another try. Count the objects one more time.');
+  beep(false);
+  // Prevent repeating the same wrong option while leaving the remaining options available.
+  document.querySelectorAll('#numberOptions button').forEach(b=>{if(b.textContent===choice){b.disabled=true;b.draggable=false}});
+  return;
+ }
+ if(good)activityScore++;
+ recordActivity('numbers',good);
+ document.getElementById('activityFeedback').textContent=good?(countWrongTries?'You got it on your second try! ⭐':'You counted them! ⭐'):'Good effort! There are '+answer+'. Let’s try another group!';
+ speak(good?(countWrongTries?'You got it! Great trying again!':'You counted them! Well done!'):'Good effort. There are '+answer+'. Let’s try another group.');
+ document.querySelectorAll('#numberOptions button').forEach(b=>b.disabled=true);
+ document.getElementById('basket').textContent='🧺 '+(good?choice:answer);
+ document.getElementById('activityNext').textContent=activityRound===activityTotal-1?'See my score 🏆':'Next group ⭐';
+ document.getElementById('activityNext').classList.remove('hide');
+}
+function startMemory(){
+ if(!requireExplorer())return;activityMode='memory';activityScore=0;activityMoves=0;memoryMoves=0;activityTotal=1;
+ let pairs=[['🐶','🐶'],['🍎','🍎'],['⭐','⭐'],['🚗','🚗'],['🐸','🐸'],['🌈','🌈']];
+ memoryDeck=pairs.flat().sort(()=>Math.random()-.5);memoryFirst=null;memoryLock=false;
+ const stage=stages[skill(current,'animals').level||0];
+ activityScreen('🧠 Memory Match',stage.name,'Find all the matching pairs!','Tap two cards to see if they match.','Find the matching pictures. Tap two cards.');
+ document.getElementById('activityProgress').style.width='0%';
+ const grid=document.createElement('div');grid.className='memory-grid';grid.id='memoryGrid';
+ memoryDeck.forEach((v,i)=>{let b=document.createElement('button');b.className='memory-card';b.textContent='❔';b.dataset.value=v;b.dataset.index=i;b.onclick=()=>flipMemory(b);grid.appendChild(b)});
+ document.getElementById('activityContent').appendChild(grid);
+}
+function flipMemory(card){
+ if(memoryLock||card.classList.contains('matched')||card.classList.contains('revealed'))return;
+ card.textContent=card.dataset.value;card.classList.add('revealed');
+ if(!memoryFirst){memoryFirst=card;return}
+ memoryMoves++;let first=memoryFirst;memoryFirst=null;
+ if(first.dataset.value===card.dataset.value){
+  first.classList.add('matched');card.classList.add('matched');activityScore++;
+  beep(true);speak('A match! Great memory!');
+  if(document.querySelectorAll('.memory-card.matched').length===memoryDeck.length){
+   recordActivity('animals',true);document.getElementById('activityProgress').style.width='100%';
+   document.getElementById('activityFeedback').textContent='You found every pair! ⭐';
+   document.getElementById('activityNext').textContent='Play again';document.getElementById('activityNext').classList.remove('hide');
+  }
+ }else{
+  memoryLock=true;beep(false);setTimeout(()=>{first.textContent='❔';card.textContent='❔';first.classList.remove('revealed');card.classList.remove('revealed');memoryLock=false},850);
+ }
+}
+function startTracing(kind){
+ if(!requireExplorer())return;activityMode='trace';traceKind=kind;
+ let pool=kind==='letter'?['A','B','C','M','S','T']:['1','2','3','4','5','6'];
+ traceTarget=pool[Math.floor(Math.random()*pool.length)];
+ const title=kind==='letter'?'✏️ Trace a Letter':'🔢 Trace a Number',stage=stages[skill(current,kind==='letter'?'letters':'numbers').level||0];
+ activityScreen(title,stage.name,'Trace the shape with your finger','Follow the faint guide. Try starting at the top!','Trace the '+(kind==='letter'?'letter ':'number ')+traceTarget+'.');
+ document.getElementById('activityProgress').style.width='0%';
+ const content=document.getElementById('activityContent');
+ content.innerHTML=`<div class="activity-help">Trace the faint guide with your finger or a stylus.</div><div class="trace-wrap"><div class="trace-guide" id="traceGuide">${traceTarget}</div><canvas class="trace-canvas" id="traceCanvas" width="700" height="300" aria-label="Drawing area"></canvas></div><div class="activity-actions"><button class="bigbtn secondary" onclick="clearTrace()">Clear</button><button class="bigbtn" onclick="finishTrace()">I'm finished ⭐</button></div>`;
+ traceCanvas=document.getElementById('traceCanvas');traceCtx=traceCanvas.getContext('2d');traceCtx.lineWidth=15;traceCtx.lineCap='round';traceCtx.lineJoin='round';traceCtx.strokeStyle='#5548bd';traceHasInk=false;
+ traceCanvas.onpointerdown=e=>{traceDrawing=true;traceHasInk=true;traceCanvas.setPointerCapture(e.pointerId);let p=tracePoint(e);traceCtx.beginPath();traceCtx.moveTo(p.x,p.y)};
+ traceCanvas.onpointermove=e=>{if(!traceDrawing)return;let p=tracePoint(e);traceCtx.lineTo(p.x,p.y);traceCtx.stroke()};
+ traceCanvas.onpointerup=()=>{traceDrawing=false};traceCanvas.onpointercancel=()=>{traceDrawing=false};
+}
+function tracePoint(e){let r=traceCanvas.getBoundingClientRect();return{x:(e.clientX-r.left)*traceCanvas.width/r.width,y:(e.clientY-r.top)*traceCanvas.height/r.height}}
+function clearTrace(){if(!traceCtx)return;traceCtx.clearRect(0,0,traceCanvas.width,traceCanvas.height);traceHasInk=false}
+function finishTrace(){
+ if(!traceHasInk){document.getElementById('activityFeedback').textContent='Give it a try — draw on the page first!';speak('Draw the letter or number first.');return}
+ let world=traceKind==='letter'?'letters':'numbers';recordActivity(world,true);
+ document.getElementById('activityFeedback').textContent='Wonderful practising! 🌟';
+ document.getElementById('activityProgress').style.width='100%';
+ document.getElementById('activityNext').textContent='Trace another';document.getElementById('activityNext').classList.remove('hide');
+ speak('Wonderful practising! You traced '+traceTarget+'.');
+}
+function activityNext(){
+ if(activityMode==='count'){
+  if(activityRound<activityTotal-1){activityRound++;showCountDrop();return}
+  activityScreen('🏆 Count & Drop complete!',stages[skill(current,'numbers').level||0].name,'You earned '+activityScore+' stars!','Great counting practice.','You earned '+activityScore+' stars. Great counting!');
+  document.getElementById('activityContent').innerHTML='<div class="big-visual">🌟🧺🎉</div>';
+  document.getElementById('activityNext').textContent='Back to adventures';document.getElementById('activityNext').onclick=()=>{document.getElementById('activityNext').onclick=activityNext;goHome()};
+  document.getElementById('activityNext').classList.remove('hide');return;
+ }
+ if(activityMode==='memory'){startMemory();return}
+ if(activityMode==='trace'){startTracing(traceKind);return}
+}
+function repeatActivityPrompt(){speak(activityPrompt||'Let’s play and learn!')}
+
 render();
 </script>
-</body></html>
+</body>
+</html>
