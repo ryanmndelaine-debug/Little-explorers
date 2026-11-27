@@ -30,7 +30,7 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;color:var(--ink)
 .drag-item{background:#fff3c7;cursor:grab}.drop-target{background:#e4f8ff;border-style:dashed;font-size:24px}.drop-target.over{border-color:#6edbb7;background:#d8ffed}
 .memory-card{min-height:95px;background:#786be8;color:white;font-size:36px}.memory-card.revealed,.memory-card.matched{background:#e5f8ee;color:#26345c;border-color:#70d8b7}.memory-card.matched{opacity:.7}
 .trace-wrap{background:#fff9df;border-radius:20px;padding:10px;text-align:center}.trace-guide{font-size:clamp(76px,20vw,140px);font-weight:1000;color:#d8d8e8;line-height:1.2;user-select:none;pointer-events:none}.trace-canvas{width:100%;max-width:560px;height:230px;background:white;border:3px dashed #b8bce8;border-radius:18px;touch-action:none;display:block;margin:0 auto}
-.activity-help{background:#fff5cc;border-radius:16px;padding:12px;font-weight:800;text-align:center;margin:10px 0}.activity-actions{display:flex;gap:10px;flex-wrap:wrap}.activity-actions button{flex:1;min-width:120px}
+.phoneme-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}.phoneme{min-width:58px;min-height:65px;padding:10px;background:#fff0bd;border:3px solid #f1d77b;border-radius:16px;font-size:27px;font-weight:1000;box-shadow:0 4px 0 #e8ca69}.phonics-word{font-size:clamp(36px,9vw,58px);font-weight:1000;letter-spacing:5px;text-align:center;color:#5146bd;margin:14px 0}.phonics-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.phonics-options button{min-height:76px;border-radius:18px;background:#f1f3ff;border:3px solid #dfe2ff;font-size:28px;font-weight:1000;box-shadow:0 4px 0 #d9dcf6}.phonics-options button:disabled{opacity:.65}.activity-help{background:#fff5cc;border-radius:16px;padding:12px;font-weight:800;text-align:center;margin:10px 0}.activity-actions{display:flex;gap:10px;flex-wrap:wrap}.activity-actions button{flex:1;min-width:120px}
 @media(max-width:430px){.drag-items,.drop-targets{grid-template-columns:repeat(2,minmax(0,1fr))}.memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.drag-item,.drop-target{min-height:72px}}
 
 </style>
@@ -51,6 +51,7 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;color:var(--ink)
   <button class="activity-card" onclick="startMemory()"><div class="emoji">🧠</div><strong>Memory Match</strong><small>Find the matching pairs</small></button>
   <button class="activity-card" onclick="startTracing('letter')"><div class="emoji">✏️</div><strong>Trace Letters</strong><small>Draw letters with your finger</small></button>
   <button class="activity-card" onclick="startTracing('number')"><div class="emoji">🔢</div><strong>Trace Numbers</strong><small>Practise writing numbers</small></button>
+  <button class="activity-card" onclick="startReading()"><div class="emoji">📚</div><strong>Reading & Phonics</strong><small>Hear sounds, blend letters and read words</small></button>
  </div>
 
  <button class="bigbtn" onclick="showParent()">👨‍👩‍👧 Grown-up dashboard</button>
@@ -489,6 +490,82 @@ function finishTrace(){
  document.getElementById('activityNext').textContent='Trace another';document.getElementById('activityNext').classList.remove('hide');
  speak('Wonderful practising! You traced '+traceTarget+'.');
 }
+
+// Reading & phonics grows with the child's Letters world stage.
+const phonicsBank=[
+ [
+  {kind:'letter',target:'M',sound:'mmm',example:'moon',emoji:'🌙',options:['M','S','A','T'],prompt:'Listen for the first sound in moon. Which letter makes mmm? '},
+  {kind:'letter',target:'S',sound:'sss',example:'sun',emoji:'☀️',options:['F','S','M','P'],prompt:'Sun starts with sss. Find the letter.'},
+  {kind:'letter',target:'A',sound:'a as in apple',example:'apple',emoji:'🍎',options:['O','A','E','U'],prompt:'Apple starts with the short a sound. Find A.'},
+  {kind:'letter',target:'F',sound:'fff',example:'fish',emoji:'🐟',options:['V','F','S','B'],prompt:'Fish starts with fff. Find the letter.'},
+  {kind:'letter',target:'T',sound:'t',example:'turtle',emoji:'🐢',options:['D','T','C','L'],prompt:'Turtle starts with t. Find the letter.'}
+ ],
+ [
+  {kind:'word',word:'CAT',sounds:['k','a','t'],emoji:'🐱',options:['CAT','SUN','MAP','DOG'],prompt:'Say each sound, then slide them together to read the word.'},
+  {kind:'word',word:'SUN',sounds:['sss','u','n'],emoji:'☀️',options:['PEN','SUN','MOP','CAT'],prompt:'Listen to the sounds and blend them to read the word.'},
+  {kind:'word',word:'MAP',sounds:['mmm','a','p'],emoji:'🗺️',options:['MOP','MAP','MUG','MAN'],prompt:'Tap each sound, then blend them together.'},
+  {kind:'word',word:'PIN',sounds:['p','i','n'],emoji:'📌',options:['PAN','PIN','POT','PEN'],prompt:'Sound out each letter and blend the word.'},
+  {kind:'word',word:'DOG',sounds:['d','o','g'],emoji:'🐶',options:['DIG','DOT','DOG','DUG'],prompt:'Say the sounds slowly, then read the whole word.'}
+ ],
+ [
+  {kind:'word',word:'SHIP',sounds:['sh','i','p'],emoji:'🚢',options:['SHIP','SHOP','CHIP','SLIP'],prompt:'The letters S and H work together to make one sound: sh. Blend the sounds.'},
+  {kind:'word',word:'CHAT',sounds:['ch','a','t'],emoji:'💬',options:['CHAT','THAT','CHIP','CHEF'],prompt:'C and H make the sound ch. Blend the sounds to read the word.'},
+  {kind:'word',word:'FROG',sounds:['f','r','o','g'],emoji:'🐸',options:['FLAG','FROG','FROM','FLOG'],prompt:'Blend the beginning sounds f and r, then finish the word.'},
+  {kind:'word',word:'HAND',sounds:['h','a','n','d'],emoji:'✋',options:['HARD','HAND','HIND','BAND'],prompt:'Sound out each part and blend the word.'},
+  {kind:'word',word:'STOP',sounds:['s','t','o','p'],emoji:'🛑',options:['STEP','STOP','SHOP','SLIP'],prompt:'Blend the two beginning sounds, then read the whole word.'}
+ ],
+ [
+  {kind:'word',word:'CAKE',sounds:['k','long a','k'],emoji:'🎂',options:['CAKE','CAPE','CANE','CUBE'],prompt:'The silent E helps the A say its name. Sound out and read the word.'},
+  {kind:'word',word:'BIKE',sounds:['b','long i','k'],emoji:'🚲',options:['BAKE','BIKE','BITE','LIKE'],prompt:'The silent E helps the I say its name. Read the word.'},
+  {kind:'word',word:'HOME',sounds:['h','long o','m'],emoji:'🏠',options:['HIDE','HOME','HAME','HOPE'],prompt:'The silent E helps the O say its name. Blend the sounds.'},
+  {kind:'sentence',word:'THE CAT CAN HOP.',sounds:['THE','CAT','CAN','HOP'],emoji:'🐱',options:['THE CAT CAN HOP.','THE DOG CAN RUN.','A CAT IS BIG.','THE HEN CAN RUN.'],prompt:'Read the sentence one word at a time. Then choose the sentence you heard.'},
+  {kind:'sentence',word:'I LIKE MY DOG.',sounds:['I','LIKE','MY','DOG'],emoji:'🐶',options:['I LIKE MY DOG.','I SEE A CAT.','MY DOG CAN RUN.','THE DOG IS BIG.'],prompt:'Read each word, then put the sentence together.'}
+ ]
+];
+let readingRound=0,readingTotal=5,readingWrong=0,readingScore=0,readingQuestions=[];
+function startReading(){
+ if(!requireExplorer())return;
+ activityMode='reading';readingRound=0;readingScore=0;readingTotal=5;
+ let level=skill(current,'letters').level||0;readingQuestions=[...phonicsBank[level]].sort(()=>Math.random()-.5);showReading();
+}
+function showReading(){
+ const level=skill(current,'letters').level||0,q=readingQuestions[readingRound];readingWrong=0;
+ const stage=stages[level],content=document.getElementById('activityContent');
+ activityScreen('📚 Reading & Phonics',stage.name,'Let’s make sounds and read!','Listen, say the sounds out loud, then try it yourself.',q.prompt);
+ document.getElementById('activityProgress').style.width=(readingRound/readingTotal*100)+'%';
+ let html=`<div class="big-visual" style="min-height:85px;font-size:76px">${q.emoji||'📖'}</div>`;
+ if(q.kind==='letter'){
+  html+=`<div class="activity-help">Listen to the sound. Say it out loud. What letter makes that sound?</div><div class="phonics-word">${q.sound}</div><div class="activity-help">As in ${q.example} ${q.emoji}</div>`;
+ }else if(q.kind==='word'){
+  html+=`<div class="activity-help">Tap each sound and say it. Then press “Blend it” and say the whole word.</div><div class="phoneme-row">${q.sounds.map((x,i)=>`<button class="phoneme" onclick="speakPhoneme(${i})">${x}</button>`).join('')}</div><div class="phonics-word">${q.word}</div><button class="bigbtn secondary" onclick="blendReadingWord()">🔊 Blend it slowly</button>`;
+ }else{
+  html+=`<div class="activity-help">Read each word aloud. Follow along from left to right.</div><div class="phonics-word" style="letter-spacing:1px;font-size:clamp(25px,6vw,38px)">${q.word}</div><button class="bigbtn secondary" onclick="speakReadingSentence()">🔊 Hear the sentence</button>`;
+ }
+ html+=`<div class="activity-help">${q.kind==='letter'?'Which letter makes this sound?':'Which one did you read?'}</div><div class="phonics-options" id="readingOptions">${[...q.options].sort(()=>Math.random()-.5).map((o)=>`<button onclick="answerReading(this,${JSON.stringify(o)})">${o}</button>`).join('')}</div>`;
+ content.innerHTML=html;
+}
+function speakPhoneme(i){let q=readingQuestions[readingRound];speak(q.sounds[i]);}
+function blendReadingWord(){let q=readingQuestions[readingRound];speak(q.sounds.join(' ... ')+' ... '+q.word);}
+function speakReadingSentence(){let q=readingQuestions[readingRound];speak(q.word);}
+function answerReading(btn,choice){
+ const q=readingQuestions[readingRound];if(!document.getElementById('activityNext').classList.contains('hide'))return;
+ const answer=q.kind==='letter'?q.target:q.word,good=choice===answer;
+ if(!good&&readingWrong===0){readingWrong++;btn.disabled=true;btn.style.background='#ffe1e8';document.getElementById('activityFeedback').textContent='Good try! Listen and have another go. 💛';speak('Good try. Have another go. You can do it!');beep(false);return}
+ if(good)readingScore++;
+ recordActivity('letters',good);
+ document.querySelectorAll('#readingOptions button').forEach(b=>{b.disabled=true;if(b.textContent===answer)b.style.background='#d8ffed'});
+ document.getElementById('activityFeedback').textContent=good?(readingWrong?'You sounded it out on your second try! ⭐':'Fantastic reading! ⭐'):'That was a tricky one. The answer is '+answer+'. Keep practising!';
+ speak(good?'Well done! You got it!':'The answer is '+answer+'. Let’s keep learning.');
+ document.getElementById('activityProgress').style.width=((readingRound+1)/readingTotal*100)+'%';
+ document.getElementById('activityNext').textContent=readingRound===readingTotal-1?'Finish reading ⭐':'Next word ⭐';document.getElementById('activityNext').classList.remove('hide');
+}
+function finishReading(){
+ activityMode='readingComplete';
+ activityScreen('🏆 Reading adventure complete!',stages[skill(current,'letters').level||0].name,'You practised '+readingScore+' out of '+readingTotal+'!','Every sound you practise helps you grow as a reader.','Amazing reading practice! You are growing your reading skills.');
+ document.getElementById('activityContent').innerHTML='<div class="big-visual">📚🌟🦊</div><div class="activity-help">Keep practising little and often. Grown-ups can help children say the sounds and blend them together.</div>';
+ document.getElementById('activityNext').textContent='Read again';document.getElementById('activityNext').classList.remove('hide');
+}
+
 function activityNext(){
  if(activityMode==='count'){
   if(activityRound<activityTotal-1){activityRound++;showCountDrop();return}
@@ -499,6 +576,8 @@ function activityNext(){
  }
  if(activityMode==='memory'){startMemory();return}
  if(activityMode==='trace'){startTracing(traceKind);return}
+ if(activityMode==='reading'){if(readingRound<readingTotal-1){readingRound++;showReading();return}finishReading();return}
+ if(activityMode==='readingComplete'){startReading();return}
 }
 function repeatActivityPrompt(){speak(activityPrompt||'Let’s play and learn!')}
 
