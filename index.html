@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#5b70df">
+<title>Little Explorers</title>
+<style>
+:root{--ink:#26345c;--purple:#6659d9;--pink:#ff83a8;--yellow:#ffd75e;--mint:#76dfc1;--sky:#a9ddff;--paper:#fffdf7}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:#eaf5ff}body{min-height:100svh;background:radial-gradient(circle at 15% 10%,#fff8cf 0 9%,transparent 10%),linear-gradient(145deg,#c8eeff,#f8e5ff 58%,#fff2c9);padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+button{font:inherit;cursor:pointer;border:0;color:var(--ink);touch-action:manipulation}button:focus-visible{outline:4px solid #253c83;outline-offset:3px}
+.app{max-width:900px;margin:auto;min-height:100svh;padding:12px 0 28px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.brand{font-weight:1000;font-size:clamp(22px,5vw,34px);letter-spacing:-1px;color:#5146bd;text-shadow:0 2px white}.pill{background:#fff;border-radius:99px;padding:9px 13px;font-weight:900;box-shadow:0 4px 0 #d9d7f3}.hero{background:linear-gradient(120deg,#786be8,#a18df6);border-radius:28px;padding:22px;color:white;box-shadow:0 8px 0 #5548bd;position:relative;overflow:hidden}.hero h1{font-size:clamp(27px,6vw,42px);margin:0 0 6px}.hero p{font-size:17px;margin:0;max-width:600px;line-height:1.4}.hero .mascot{position:absolute;right:16px;bottom:-10px;font-size:clamp(70px,16vw,120px);filter:drop-shadow(0 5px 0 #5747b8)}
+.section-title{font-size:23px;margin:22px 4px 12px;font-weight:1000}.profiles,.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.profile,.world{border-radius:22px;padding:17px 12px;background:white;box-shadow:0 6px 0 #d6d8ef;text-align:center;min-height:140px;transition:transform .12s}.profile:active,.world:active,.choice:active,.bigbtn:active{transform:scale(.97)}.profile .emoji{font-size:45px}.profile strong{display:block;font-size:18px;margin-top:5px}.profile small{color:#71809f;font-weight:800}.world{min-height:176px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:3px solid transparent}.world .emoji{font-size:52px}.world strong{font-size:19px}.world small{font-weight:800;color:#74809b}.world.locked{opacity:.55;filter:grayscale(.5)}.world.done{border-color:#70d8b7}.bar{height:12px;background:#e8eafa;border-radius:20px;overflow:hidden;margin:7px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#6edbb7,#ffd45e);width:0}
+.panel{background:#fff;border-radius:26px;padding:20px;box-shadow:0 7px 0 #d6d8ef;margin-top:14px}.screen{display:none}.screen.active{display:block}.back{background:#fff;border-radius:99px;padding:10px 15px;font-weight:900;box-shadow:0 4px 0 #d6d8ef;margin-bottom:12px}.question{font-size:clamp(24px,5vw,34px);font-weight:1000;text-align:center;line-height:1.2;margin:10px 0}.instruction{text-align:center;color:#647294;font-size:18px;font-weight:800;margin:5px 0 15px}.big-visual{text-align:center;font-size:clamp(70px,18vw,120px);min-height:130px;display:flex;align-items:center;justify-content:center}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{background:#f1f3ff;border:3px solid #dfe2ff;border-radius:22px;min-height:100px;font-size:clamp(26px,6vw,38px);font-weight:1000;box-shadow:0 5px 0 #d9dcf6;padding:12px}.choice.correct{background:#d8ffed;border-color:#65d8af}.choice.wrong{background:#ffe1e8;border-color:#ff9db5}.feedback{text-align:center;font-size:23px;font-weight:1000;min-height:38px;margin:14px 0 5px}.bigbtn{display:block;width:100%;border-radius:20px;background:var(--yellow);padding:16px;font-size:20px;font-weight:1000;box-shadow:0 6px 0 #e6b83c;margin-top:12px}.secondary{background:#dff7ff;box-shadow:0 5px 0 #a9dce9}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.smallnote{font-size:13px;color:#6f7c9c;text-align:center;margin-top:14px}.stars{color:#e6a900}.parentstat{background:#f3f5ff;border-radius:16px;padding:12px;margin:8px 0;font-weight:800}.hide{display:none!important}
+@media(min-width:650px){.worlds{grid-template-columns:repeat(4,1fr)}.profiles{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">🌈 Little Explorers</div><button class="pill" id="soundToggle" onclick="toggleSound()">🔊 Sound on</button></header>
+<section id="home" class="screen active">
+ <div class="hero"><h1>Ready for an adventure?</h1><p>Play, discover and collect stars in a world made just for you!</p><div class="mascot">🦊</div></div>
+ <div class="section-title">Who's exploring today?</div><div class="profiles" id="profiles"></div>
+ <button class="bigbtn secondary" onclick="addProfile()">＋ Add a little explorer</button>
+ <div class="section-title">Explore the worlds</div><div class="worlds" id="worlds"></div>
+ <button class="bigbtn" onclick="showParent()">👨‍👩‍👧 Parent dashboard</button>
+ <p class="smallnote">Made for curious little minds • Play together and take breaks!</p>
+</section>
+<section id="game" class="screen">
+ <button class="back" onclick="goHome()">← Home</button>
+ <div class="panel">
+  <div class="pill" id="gameMeta">🌴 Number Jungle</div>
+  <div class="question" id="question">Let's play!</div><div class="instruction" id="instruction">Listen and choose.</div>
+  <div class="big-visual" id="visual">🐒</div><div class="choices" id="choices"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <button class="bigbtn hide" id="nextBtn" onclick="nextQuestion()">Next ⭐</button>
+  <button class="bigbtn secondary" onclick="speakCurrent()">🔊 Hear it again</button>
+ </div>
+</section>
+<section id="parent" class="screen">
+ <button class="back" onclick="goHome()">← Home</button>
+ <div class="hero"><h1>Grown-up corner</h1><p>A little peek at all the learning adventures.</p><div class="mascot">🦉</div></div>
+ <div class="section-title">Explorer progress</div><div id="parentStats"></div>
+ <button class="bigbtn secondary" onclick="resetProgress()">Reset all progress</button>
+ <p class="smallnote">Progress is stored on this device in this browser. Reset cannot be undone.</p>
+</section>
+</div>
+<script>
+const worlds=[
+ {id:'numbers',name:'Number Jungle',emoji:'🌴',desc:'Count and match',color:'#d9f8e9'},
+ {id:'letters',name:'Alphabet Adventure',emoji:'🔤',desc:'Letters and sounds',color:'#fff0bd'},
+ {id:'animals',name:'Animal Kingdom',emoji:'🦁',desc:'Meet animal friends',color:'#ffe1e9'},
+ {id:'shapes',name:'Color & Shape City',emoji:'🎨',desc:'Colours and shapes',color:'#e3e4ff'}
+];
+const sets={
+ numbers:[
+  {q:'How many apples can you see?',v:'🍎 🍎 🍎',opts:['2','3','4','5'],a:'3',say:'How many apples can you see? Count them: one, two, three.'},
+  {q:'Find the number TWO!',v:'🐸 🐸',opts:['1','2','3','4'],a:'2',say:'Find the number two.'},
+  {q:'Which group has ONE star?',v:'⭐',opts:['⭐','⭐⭐','⭐⭐⭐','⭐⭐⭐⭐'],a:'⭐',say:'Which group has one star?'},
+  {q:'Count the little fish!',v:'🐠 🐠 🐠 🐠',opts:['2','3','4','5'],a:'4',say:'Count the little fish.'},
+  {q:'What comes after 2?',v:'1  2  ?',opts:['1','3','4','5'],a:'3',say:'What number comes after two?'}
+ ],
+ letters:[
+  {q:'Which letter does APPLE start with?',v:'🍎',opts:['A','B','C','D'],a:'A',say:'Apple starts with which letter?'},
+  {q:'Find the letter B!',v:'🦋',opts:['D','B','A','C'],a:'B',say:'Find the letter B.'},
+  {q:'Which one starts with M?',v:'🌙',opts:['S','M','T','P'],a:'M',say:'Moon starts with which letter?'},
+  {q:'Find the first letter in SUN.',v:'☀️',opts:['S','A','N','U'],a:'S',say:'Find the first letter in sun.'},
+  {q:'Which letter comes first in CAT?',v:'🐱',opts:['T','A','C','B'],a:'C',say:'Which letter comes first in cat?'}
+ ],
+ animals:[
+  {q:'Which animal says MOO?',v:'🐮',opts:['🐮','🐱','🐤','🐶'],a:'🐮',say:'Which animal says moo?'},
+  {q:'Who lives in the ocean?',v:'🌊',opts:['🦁','🐟','🐘','🐓'],a:'🐟',say:'Who lives in the ocean?'},
+  {q:'Which animal is very tall?',v:'🦒',opts:['🐸','🐭','🦒','🐢'],a:'🦒',say:'Which animal is very tall?'},
+  {q:'Which animal hops?',v:'🐰',opts:['🐰','🐍','🐠','🐌'],a:'🐰',say:'Which animal hops?'},
+  {q:'Find the baby chick!',v:'🐣',opts:['🐻','🐣','🐬','🐸'],a:'🐣',say:'Find the baby chick.'}
+ ],
+ shapes:[
+  {q:'Find the RED shape!',v:'🔺 🔵 🟩',opts:['🔴','🔵','🟡','🟢'],a:'🔴',say:'Find the red shape.'},
+  {q:'Which one is a CIRCLE?',v:'⚪',opts:['🔺','🟥','⚪','⭐'],a:'⚪',say:'Which one is a circle?'},
+  {q:'Find the BLUE object!',v:'🌈',opts:['🍋','🫐','🍓','🥕'],a:'🫐',say:'Find the blue object.'},
+  {q:'How many sides does a triangle have?',v:'🔺',opts:['2','3','4','5'],a:'3',say:'How many sides does a triangle have?'},
+  {q:'Which shape has four equal sides?',v:'🟦',opts:['⚪','🔺','🟦','⭐'],a:'🟦',say:'Which shape has four equal sides?'}
+ ]
+};
+const defaultProfiles=[{id:'p1',name:'Explorer 1',emoji:'🦊',stars:0,done:0,history:[]},{id:'p2',name:'Explorer 2',emoji:'🐻',stars:0,done:0,history:[]},{id:'p3',name:'Explorer 3',emoji:'🐼',stars:0,done:0,history:[]}];
+let data=load(),current=null,worldId=null,questions=[],qi=0,answered=false,sound=true;
+function load(){try{return JSON.parse(localStorage.getItem('littleExplorers_v1'))||{profiles:defaultProfiles,active:null,completed:{}}}catch(e){return {profiles:defaultProfiles,active:null,completed:{}}}}
+function save(){localStorage.setItem('littleExplorers_v1',JSON.stringify(data))}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function render(){renderProfiles();renderWorlds()}
+function renderProfiles(){let el=document.getElementById('profiles');el.innerHTML='';data.profiles.forEach(p=>{let b=document.createElement('button');b.className='profile';b.innerHTML=`<div class="emoji">${p.emoji}</div><strong>${esc(p.name)}</strong><small>⭐ ${p.stars} · ${p.done} games</small>`;b.onclick=()=>{data.active=p.id;save();current=p;renderWorlds();speak('Hello '+p.name+'! Which world shall we explore?');};el.appendChild(b)})}
+function renderWorlds(){let el=document.getElementById('worlds');el.innerHTML='';worlds.forEach(w=>{let done=data.profiles.reduce((n,p)=>n+(p.history||[]).filter(h=>h.world===w.id).length,0);let b=document.createElement('button');b.className='world '+(done?'done':'');b.style.background=w.color;b.innerHTML=`<div class="emoji">${w.emoji}</div><strong>${w.name}</strong><small>${w.desc}</small><small>⭐ ${done} adventures played</small>`;b.onclick=()=>startWorld(w.id);el.appendChild(b)})}
+function addProfile(){let name=prompt('What is your explorer’s name?');if(!name||!name.trim())return;let emojis=['🦄','🐸','🐯','🐧','🐨','🐙'];let emoji=emojis[data.profiles.length%emojis.length];data.profiles.push({id:'p'+Date.now(),name:name.trim().slice(0,18),emoji,stars:0,done:0,history:[]});save();renderProfiles();speak('Welcome, '+name+'!')}
+function startWorld(id){if(!data.active){speak('First, choose your explorer.');alert('Please tap a child profile first!');return}current=data.profiles.find(p=>p.id===data.active);worldId=id;questions=[...sets[id]].sort(()=>Math.random()-.5);qi=0;show('game');showQuestion()}
+function showQuestion(){answered=false;let q=questions[qi];document.getElementById('gameMeta').textContent=worlds.find(w=>w.id===worldId).emoji+' '+worlds.find(w=>w.id===worldId).name+' · '+(qi+1)+' of '+questions.length;document.getElementById('question').textContent=q.q;document.getElementById('instruction').textContent='Listen, look and tap your answer!';document.getElementById('visual').textContent=q.v;document.getElementById('feedback').textContent='';document.getElementById('nextBtn').classList.add('hide');let box=document.getElementById('choices');box.innerHTML='';[...q.opts].sort(()=>Math.random()-.5).forEach(o=>{let b=document.createElement('button');b.className='choice';b.textContent=o;b.onclick=()=>answer(b,o,q);box.appendChild(b)});speak(q.say||q.q)}
+function answer(btn,opt,q){if(answered)return;answered=true;let good=opt===q.a;document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b.textContent===q.a)b.classList.add('correct')});if(good){document.getElementById('feedback').textContent=['Amazing! ⭐','You did it! 🎉','Great exploring! 🌈'][Math.floor(Math.random()*3)];beep(true);speak('Hooray! That is right! Great job!');current.stars+=1;}else{btn.classList.add('wrong');document.getElementById('feedback').textContent='Good try! Let’s learn together 💛';beep(false);speak('Good try! The answer is '+q.a+'. Let’s try another one.')}current.done+=1;current.history=current.history||[];current.history.push({world:worldId,correct:good,when:new Date().toISOString()});save();document.getElementById('nextBtn').textContent=qi===questions.length-1?'Finish adventure 🏆':'Next adventure ⭐';document.getElementById('nextBtn').classList.remove('hide')}
+function nextQuestion(){if(qi<questions.length-1){qi++;showQuestion()}else{let name=current.name;document.getElementById('question').textContent='Adventure complete!';document.getElementById('instruction').textContent='You explored and learned something new.';document.getElementById('visual').textContent='🏆🌟🎉';document.getElementById('choices').innerHTML=`<div class="parentstat" style="grid-column:1/-1;text-align:center">Wonderful work, ${esc(name)}!<br>⭐ Stars collected: ${questions.length}</div>`;document.getElementById('feedback').textContent='You are a super explorer!';document.getElementById('nextBtn').textContent='Back to worlds';document.getElementById('nextBtn').onclick=()=>{document.getElementById('nextBtn').onclick=nextQuestion;goHome()};document.getElementById('nextBtn').classList.remove('hide');speak('Adventure complete! You are a super explorer!')}}
+function goHome(){render();show('home');speak('Welcome back to Little Explorers!')}
+function showParent(){let el=document.getElementById('parentStats');el.innerHTML='';data.profiles.forEach(p=>{let counts={};(p.history||[]).forEach(h=>counts[h.world]=(counts[h.world]||0)+1);let div=document.createElement('div');div.className='parentstat';div.innerHTML=`<strong>${p.emoji} ${esc(p.name)}</strong><br>⭐ ${p.stars} stars · ${p.done} questions tried<br><small>${worlds.map(w=>w.name+': '+(counts[w.id]||0)).join(' · ')}</small>`;el.appendChild(div)});show('parent')}
+function resetProgress(){if(!confirm('Reset stars and activity history for every explorer on this device?'))return;data.profiles.forEach(p=>{p.stars=0;p.done=0;p.history=[]});save();showParent();speak('Progress has been reset.')}
+function speakCurrent(){let q=questions[qi];if(q)speak(q.say||q.q)}
+function speak(text){if(!sound||!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.rate=.86;u.pitch=1.12;u.lang='en-CA';speechSynthesis.speak(u)}
+function toggleSound(){sound=!sound;document.getElementById('soundToggle').textContent=sound?'🔊 Sound on':'🔇 Sound off';if(!sound&&'speechSynthesis'in window)speechSynthesis.cancel()}
+function beep(ok){if(!sound)return;try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.value=ok?660:220;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.22);o.start();o.stop(c.currentTime+.23)}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+</body></html>
