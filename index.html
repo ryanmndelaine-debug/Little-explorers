@@ -77,11 +77,12 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;color:var(--ink)
  <div class="section-title">Learning progress</div><div id="parentStats"></div>
  <div class="section-title">How progression works</div>
  <div class="panel">
-  <p><b>Progress is skill-by-skill.</b> A child can be further ahead in numbers than in letters, for example. The age bands are approximate difficulty guides, not assessments of a child's overall development.</p>
-  <p><span class="tag">Keep practising</span> Fewer than 10 recent attempts, or accuracy below 80%.</p>
-  <p><span class="tag">Ready to advance</span> At least 10 recent attempts and 80% or better accuracy across those attempts.</p>
-  <p><span class="tag">Extra support</span> If accuracy is below 50% across recent attempts, the game recommends revisiting easier practice. It does not punish or remove earned stars.</p>
-  <p class="muted">A child's progress is saved in this browser on this device. It is not synced to other devices and the grown-up area is not password protected.</p>
+  <p><b>Progress is skill-by-skill.</b> A child can be further ahead in reading than in math, for example. Math Adventure has its own seven-stage pathway from early number sense through Grade 6 practice. Every learning world advances independently. Grade labels are practice guides, not assessments of a child's overall ability.</p>
+  <p><span class="tag">Keep practising</span> The child has not yet met the current stage's attempt, accuracy and first-try streak requirements.</p>
+  <p><span class="tag">Ready to advance</span> Each stage has its own mastery target. Children need a larger sample of attempts, high first-try accuracy and a first-try streak; math becomes progressively more demanding through Grade 6.</p>
+  <p><b>Math stages:</b> Foundations, then Grades 1, 2, 3, 4, 5 and 6. Later stages require more attempts and higher first-try accuracy. Math and every other world advance independently.</p>
+  <p><span class="tag">Extra support</span> If accuracy is low, the dashboard recommends extra practice. Retrying is encouraged, but a correct answer after a hint or retry does not count as first-try mastery. It does not punish or remove earned stars.</p>
+  <p class="muted">Tracing activities are recorded as practice, not proof of handwriting mastery, because the game does not yet recognize whether a letter or number was formed correctly. Memory Match has its own pathway and gets more pairs at each stage. A child's progress is saved in this browser on this device. It is not synced to other devices and the grown-up area is not password protected.</p>
  </div>
  <button class="bigbtn secondary" onclick="editChild()">✏️ Rename selected explorer</button>
  <button class="bigbtn secondary" onclick="resetProgress()">Reset all progress</button>
@@ -107,6 +108,7 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;color:var(--ink)
 <script>
 const worlds=[
  {id:'numbers',name:'Number Jungle',emoji:'🌴',desc:'Counting, number sense & maths',color:'#d9f8e9'},
+ {id:'math',name:'Math Adventure',emoji:'🧮',desc:'Addition, subtraction, multiplication & problem-solving',color:'#dff1ff'},
  {id:'letters',name:'Alphabet Adventure',emoji:'🔤',desc:'Letters, sounds & early reading',color:'#fff0bd'},
  {id:'animals',name:'Animal Kingdom',emoji:'🦁',desc:'Animals, nature & discovery',color:'#ffe1e9'},
  {id:'shapes',name:'Color & Shape City',emoji:'🎨',desc:'Colours, shapes, patterns & logic',color:'#e3e4ff'}
@@ -117,6 +119,30 @@ const stages=[
  {name:'Clever Explorer',age:'Approx. 5–6',emoji:'🌟'},
  {name:'Super Explorer',age:'Approx. 6–7',emoji:'🚀'}
 ];
+// Math has a longer, subject-specific pathway through Grade 6.
+const mathStages=[
+ {name:'Math Foundations',age:'Early number sense',emoji:'🌱'},
+ {name:'Grade 1 Math Skills',age:'Grade 1 practice',emoji:'🌼'},
+ {name:'Grade 2 Math Skills',age:'Grade 2 practice',emoji:'🌟'},
+ {name:'Grade 3 Math Skills',age:'Grade 3 practice',emoji:'🚀'},
+ {name:'Grade 4 Math Skills',age:'Grade 4 practice',emoji:'🧠'},
+ {name:'Grade 5 Math Skills',age:'Grade 5 practice',emoji:'🏅'},
+ {name:'Grade 6 Math Skills',age:'Grade 6 practice',emoji:'🏆'}
+];
+// Advancement becomes more demanding at every stage. A retry helps learning,
+// but only a correct first attempt counts as strong evidence of mastery.
+const masteryRules={
+ math:[
+  {min:10,pct:85,streak:4}, {min:12,pct:88,streak:4},
+  {min:15,pct:90,streak:4}, {min:18,pct:92,streak:5},
+  {min:20,pct:93,streak:5}, {min:22,pct:94,streak:5},
+  {min:25,pct:95,streak:5}
+ ],
+ default:[
+  {min:10,pct:85,streak:4}, {min:12,pct:88,streak:4},
+  {min:15,pct:90,streak:5}, {min:18,pct:92,streak:5}
+ ]
+};
 // Questions are grouped by world and stage. Correct answers are deliberately short and child-friendly.
 const bank={
  numbers:[
@@ -239,6 +265,74 @@ const bank={
   ['A shape has 3 sides. How many corners does it have?','🔺',['2','3','4','6'],'3','A triangle has three sides and three corners.']
  ]
  ]
+ ,
+ math:[
+ [
+  ['Count the apples. How many are there?','🍎 🍎',['1','2','3','4'],'2','Touch each apple and count: one, two.'],
+  ['You have 2 fingers up. Show one more. How many?','✌️ + ☝️',['2','3','4','5'],'3','Two and one more makes three. You can count on your fingers.'],
+  ['Which group has 4 stars?','⭐ ⭐ ⭐ ⭐',['2 stars','3 stars','4 stars','5 stars'],'4 stars','Count each star. There are four.'],
+  ['There are 3 ducks. One more joins. How many ducks now?','🦆 🦆 🦆 + 🦆',['3','4','5','6'],'4','Start with three and count one more: four.'],
+  ['You have 5 blocks. Give away 1. How many are left?','🧱 🧱 🧱 🧱 🧱 − 🧱',['3','4','5','6'],'4','Five take away one leaves four.']
+ ],
+ [
+  ['What is 6 + 3?','6 + 3 = ?',['8','9','10','11'],'9','Start at six and count on three: seven, eight, nine.'],
+  ['What is 10 − 4?','10 − 4 = ?',['5','6','7','8'],'6','Start at ten and count back four: nine, eight, seven, six.'],
+  ['What number makes 8? 5 + __ = 8','5 + ? = 8',['2','3','4','5'],'3','Five and three make eight. You can use counters or fingers.'],
+  ['Which is greater: 14 or 9?','14   or   9',['9','14','same','neither'],'14','Fourteen is greater than nine.'],
+  ['There are 7 red beads and 5 blue beads. How many altogether?','🔴🔴🔴🔴🔴🔴🔴  🔵🔵🔵🔵🔵',['11','12','13','14'],'12','Seven plus five makes twelve. Try making ten first.']
+ ],
+ [
+  ['What is 34 + 20?','34 + 20 = ?',['44','54','56','64'],'54','Add two tens to thirty-four. The ones stay the same.'],
+  ['What is 62 − 30?','62 − 30 = ?',['22','32','42','52'],'32','Take away three tens from six tens and two ones.'],
+  ['Count by fives: 15, 20, 25, __','15 → 20 → 25 → ?',['28','30','35','40'],'30','Add five each time. Twenty-five plus five is thirty.'],
+  ['Which number has 4 tens and 7 ones?','4 tens + 7 ones',['407','74','47','40'],'47','Four tens is forty. Add seven ones to make forty-seven.'],
+  ['A toy costs 35 cents. You have 50 cents. How much is left?','50¢ − 35¢ = ?',['10¢','15¢','20¢','25¢'],'15¢','Fifty minus thirty-five is fifteen cents. Think about counting up from thirty-five to fifty.']
+ ],
+ [
+  ['What is 326 + 148?','326 + 148 = ?',['464','474','484','494'],'474','Add hundreds, tens and ones. 300 plus 100, 20 plus 40, and 6 plus 8.'],
+  ['What is 502 − 176?','502 − 176 = ?',['326','336','346','426'],'326','You can break the subtraction into smaller steps or count up from 176 to 502.'],
+  ['There are 4 bags with 3 apples in each. How many apples?','🍎🍎🍎   🍎🍎🍎   🍎🍎🍎   🍎🍎🍎',['7','10','12','14'],'12','Four groups of three is 3 + 3 + 3 + 3, which equals twelve.'],
+  ['Twenty-four cookies are shared equally among 4 children. How many each?','24 cookies ÷ 4 children',['4','5','6','8'],'6','Share the cookies into four equal groups. Each child gets six.'],
+  ['A rectangle is 5 units long and 3 units wide. What is its perimeter?','▭ 5 + 3 + 5 + 3',['8','13','15','16'],'16','Perimeter is the distance around the outside: five plus three plus five plus three.']
+ ],
+ [
+  ['What is 2,458 + 1,376?','2,458 + 1,376 = ?',['3,724','3,834','3,934','4,834'],'3,834','Add ones, tens, hundreds and thousands, regrouping when needed.'],
+  ['What is 5,000 − 2,685?','5,000 − 2,685 = ?',['2,215','2,315','2,415','3,315'],'2,315','Subtract carefully, regrouping across the zeros.'],
+  ['What is 7 × 8?','7 groups of 8',['48','54','56','64'],'56','Seven groups of eight make fifty-six.'],
+  ['A box holds 24 pencils. How many pencils are in 6 boxes?','24 × 6 = ?',['124','134','144','154'],'144','Multiply twenty times six, then four times six, and add.'],
+  ['What is 96 ÷ 8?','96 shared into 8 equal groups',['10','11','12','13'],'12','Think: eight times what number equals ninety-six?'],
+  ['A rectangle is 9 cm long and 4 cm wide. What is its area?','Area = length × width',['13 cm²','26 cm²','36 cm²','40 cm²'],'36 cm²','Area is the number of square units covering the surface: nine times four.'],
+  ['Which fraction is equivalent to 3/4?','Choose an equal fraction.',['4/6','6/8','3/8','4/8'],'6/8','Multiply the numerator and denominator by two.'],
+  ['A movie starts at 2:35 and lasts 50 minutes. When does it end?','2:35 + 50 minutes',['3:15','3:20','3:25','3:35'],'3:25','Count 25 minutes to three, then 25 more minutes.'],
+  ['Round 6,748 to the nearest hundred.','6,748 ≈ ?',['6,700','6,750','6,800','7,000'],'6,700','Look at the tens digit. It is four, so keep the hundreds digit the same.'],
+  ['A class has 28 students. One quarter are away. How many are away?','1/4 of 28 = ?',['6','7','8','9'],'7','One quarter means split twenty-eight into four equal groups.']
+ ],
+ [
+  ['What is 36 × 24?','36 × 24 = ?',['744','824','864','924'],'864','Break twenty-four into twenty and four: 36 times 20 plus 36 times 4.'],
+  ['What is 1,248 ÷ 6?','1,248 ÷ 6 = ?',['208','218','228','248'],'208','Use long division or split 1,248 into friendly parts.'],
+  ['Which decimal is greatest?','Compare the decimals.',['0.56','0.506','0.65','0.605'],'0.65','Line up the decimal places. Sixty-five hundredths is greatest.'],
+  ['What is 2.4 + 1.35?','2.40 + 1.35 = ?',['3.65','3.75','3.85','4.75'],'3.75','Line up the decimal points before adding.'],
+  ['Which fraction is equal to 0.5?','Choose the equivalent fraction.',['1/4','1/3','1/2','2/3'],'1/2','One half is the same as five tenths, or zero point five.'],
+  ['A rectangular garden is 12 m by 7 m. What is its area?','12 × 7 = ?',['19 m²','38 m²','72 m²','84 m²'],'84 m²','Area is length multiplied by width.'],
+  ['A recipe needs 3/4 cup of milk. You make half the recipe. How much milk?','Half of 3/4 cup',['1/4 cup','3/8 cup','1/2 cup','2/3 cup'],'3/8 cup','Half of three quarters is three eighths.'],
+  ['What is the next number? 4, 9, 14, 19, __','Find the pattern.',['22','23','24','25'],'24','The pattern increases by five each time.'],
+  ['A $40 item is discounted by 25%. What is the discount?','25% of $40 = ?',['$5','$8','$10','$15'],'$10','Twenty-five percent is one quarter. One quarter of forty is ten.'],
+  ['A rectangular prism is 3 cm × 4 cm × 5 cm. What is its volume?','3 × 4 × 5 = ?',['12 cm³','20 cm³','60 cm³','80 cm³'],'60 cm³','Volume is length times width times height: three times four times five.']
+ ],
+ [
+  ['What is −4 + 9?','−4 + 9 = ?',['−13','−5','5','13'],'5','Start at negative four and move nine steps to the right on a number line.'],
+  ['What is 3/5 of 40?','3/5 × 40 = ?',['8','15','24','30'],'24','Find one fifth of forty, then multiply that amount by three.'],
+  ['What is 15% of 80?','15% × 80 = ?',['8','10','12','15'],'12','Ten percent of eighty is eight; five percent is four. Add them.'],
+  ['Solve: 4x = 36','4 × x = 36',['8','9','10','12'],'9','Divide both sides by four to find x.'],
+  ['A ratio of red to blue beads is 2:3. There are 20 beads. How many are blue?','2 + 3 equal parts = 20',['8','10','12','15'],'12','There are five equal parts. Each part is four, and blue has three parts.'],
+  ['A trip is 180 km. You travel 60 km per hour. How long does it take?','180 ÷ 60 = ?',['2 hours','3 hours','4 hours','5 hours'],'3 hours','Time equals distance divided by speed.'],
+  ['What is 2/3 ÷ 1/3?','How many one-thirds fit into two-thirds?',['1/2','1','2','3'],'2','Two thirds contains two groups of one third.'],
+  ['A triangle has angles of 45° and 65°. What is the third angle?','180° − 45° − 65° = ?',['60°','70°','80°','90°'],'70°','The angles inside a triangle add to 180 degrees.'],
+  ['What is the mean of 6, 8, 10 and 12?','Add, then divide by 4.',['8','9','10','11'],'9','Add the values to get 36, then divide by four.'],
+  ['A $60 jacket is increased by 10%. What is the new price?','$60 + 10% of $60',['$65','$64','$66','$70'],'$66','Ten percent of sixty is six. Add six dollars to sixty.']
+ ]
+ ]
+
 };
 const defaultProfiles=[
  {id:'p1',name:'Explorer 1',emoji:'🦊',stars:0,done:0,history:[],skills:{}},
@@ -256,15 +350,35 @@ function load(){
 function save(){try{localStorage.setItem('littleExplorers_v2',JSON.stringify(data))}catch(e){alert('This browser could not save progress. Please check storage settings.')}}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function skill(p,id){p.skills=p.skills||{};p.skills[id]=p.skills[id]||{level:0,attempts:[],mastered:[]};return p.skills[id]}
-function recentAccuracy(s){let a=s.attempts.slice(-10);return a.length?Math.round(100*a.filter(x=>x.correct).length/a.length):0}
-function levelStatus(s){
- let recent=s.attempts.slice(-10),acc=recentAccuracy(s);
- if(recent.length>=10&&acc>=80&&s.level<3)return 'Ready to advance';
- if(recent.length>=10&&acc<50)return 'Extra support may help';
- if(s.level===3&&recent.length>=10&&acc>=80)return 'Stage mastered';
+function skill(p,id){p.skills=p.skills||{};p.skills[id]=p.skills[id]||{level:0,attempts:[],mastered:[]};let sk=p.skills[id];sk.level=sk.level||0;sk.attempts=sk.attempts||[];sk.attempts.forEach(a=>{if(a.level===undefined){a.level=sk.level;a.legacy=true}if(a.mastery===undefined)a.mastery=false});return sk}
+function masteryRule(world,level){let list=world==='math'?masteryRules.math:masteryRules.default;return list[Math.min(level,list.length-1)]}
+function stageInfo(world,level){return (world==='math'?mathStages:stages)[Math.max(0,Math.min(level,(world==='math'?mathStages:stages).length-1))]}
+function stageName(world,level){return stageInfo(world,level).name}
+function masteryStats(s,world){
+ let rule=masteryRule(world,s.level||0),a=s.attempts.filter(x=>x.mastery!==false&&x.level===(s.level||0)).slice(-rule.min);
+ let score=a.map(x=>typeof x.masteryCorrect==='boolean'?x.masteryCorrect:!!x.correct);
+ let pct=score.length?Math.round(100*score.filter(Boolean).length/score.length):0;
+ let streak=0;for(let i=score.length-1;i>=0&&score[i];i--)streak++;
+ return {count:score.length,pct,streak,rule,ready:score.length>=rule.min&&pct>=rule.pct&&streak>=rule.streak};
+}
+function recentAccuracy(s){let a=s.attempts.filter(x=>x.mastery!==false&&x.level===(s.level||0)).slice(-10);return a.length?Math.round(100*a.filter(x=>typeof x.masteryCorrect==='boolean'?x.masteryCorrect:!!x.correct).length/a.length):0}
+function levelStatus(s,world){
+ let lv=s.level||0,max=world==='math'?6:3,st=masteryStats(s,world);
+ if(lv>=max&&st.count>=st.rule.min&&st.pct>=st.rule.pct)return 'Pathway mastered';
+ if(st.ready)return 'Ready to advance';
+ if(st.count>=st.rule.min&&st.pct<60)return 'Extra support may help';
  return 'Keep practising';
 }
+function tryAdvance(world){
+ let s=skill(current,world),lv=s.level||0,max=world==='math'?6:3,st=masteryStats(s,world);
+ if(lv<max&&st.ready){s.mastered=s.mastered||[];if(!s.mastered.includes(lv))s.mastered.push(lv);s.level=lv+1;save();return {advanced:true,from:lv,to:s.level,stats:st}}
+ return {advanced:false,level:lv,stats:st};
+}
+function recordPractice(world){
+ let s=skill(current,world);s.practice=(s.practice||0)+1;current.done=(current.done||0)+1;
+ current.history=current.history||[];current.history.push({world,practice:true,level:s.level||0,when:new Date().toISOString()});save();renderProfiles();
+}
+
 function render(){renderProfiles();renderWorlds()}
 function renderProfiles(){
  let el=document.getElementById('profiles');el.innerHTML='';
@@ -275,8 +389,8 @@ function renderWorlds(){
  worlds.forEach(w=>{
   let b=document.createElement('button');b.className='world';b.style.background=w.color;
   let p=data.profiles.find(x=>x.id===data.active),s=p?skill(p,w.id):{level:0,attempts:[]};
-  let level=p?stages[s.level]:stages[0],acc=p?recentAccuracy(s):0,tries=p?s.attempts.length:0;
-  b.innerHTML=`<div class="emoji">${w.emoji}</div><strong>${w.name}</strong><small>${w.desc}</small><span class="tag">${level.emoji} ${level.name}</span><small>${tries} tries · ${acc}% recent accuracy</small>`;
+  let level=p?stageInfo(w.id,s.level||0):stageInfo(w.id,0),acc=p?recentAccuracy(s):0,tries=p?s.attempts.filter(a=>a.mastery!==false&&a.level===(s.level||0)).length:0;
+  b.innerHTML=`<div class="emoji">${w.emoji}</div><strong>${w.name}</strong><small>${w.desc}</small><span class="tag">${level.emoji} ${stageName(w.id,s.level||0)}</span><small>${tries} tries · ${acc}% recent accuracy</small>`;
   b.onclick=()=>startWorld(w.id);el.appendChild(b);
  });
 }
@@ -288,12 +402,12 @@ function startWorld(id){
  if(!data.active){alert('Please choose a child profile first!');speak('First, choose your explorer.');return}
  current=data.profiles.find(p=>p.id===data.active);worldId=id;
  let s=skill(current,id),level=s.level||0;
- questions=[...bank[id][level]].sort(()=>Math.random()-.5);qi=0;roundResults=[];show('game');showQuestion();
+ questions=[...bank[id][level]].sort(()=>Math.random()-.5).slice(0,Math.min(8,bank[id][level].length));qi=0;roundResults=[];show('game');showQuestion();
 }
 function showQuestion(){
  answered=false;questionWrongTries=0;let q=questions[qi],w=worlds.find(x=>x.id===worldId),s=skill(current,worldId),level=s.level||0;
  document.getElementById('gameMeta').textContent=w.emoji+' '+w.name;
- document.getElementById('levelMeta').textContent=stages[level].emoji+' '+stages[level].name+' · '+stages[level].age;
+ document.getElementById('levelMeta').textContent=stageInfo(worldId,level).emoji+' '+stageName(worldId,level)+' · '+stageInfo(worldId,level).age;
  document.getElementById('roundProgress').style.width=(qi/questions.length*100)+'%';
  document.getElementById('question').textContent=q[0];document.getElementById('instruction').textContent='Listen, look and tap your answer!';
  document.getElementById('visual').textContent=q[1];document.getElementById('feedback').textContent='';
@@ -326,7 +440,7 @@ function answer(btn,opt,q){
  }
  let s=skill(current,worldId);
  roundResults.push(good);
- current.done=(current.done||0)+1;s.attempts.push({correct:good,when:new Date().toISOString(),retried:questionWrongTries>0});
+ current.done=(current.done||0)+1;s.attempts.push({correct:good,completedCorrect:good,masteryCorrect:good&&questionWrongTries===0,level:s.level||0,when:new Date().toISOString(),retried:questionWrongTries>0,mastery:true});
  current.history=current.history||[];current.history.push({world:worldId,correct:good,level:s.level||0,when:new Date().toISOString()});
  save();renderProfiles();
  document.getElementById('roundProgress').style.width=((qi+1)/questions.length*100)+'%';
@@ -339,18 +453,15 @@ function nextQuestion(){
 }
 function finishRound(){
  let s=skill(current,worldId),w=worlds.find(x=>x.id===worldId),correct=roundResults.filter(Boolean).length,acc=Math.round(correct/questions.length*100);
- let oldLevel=s.level||0,advanced=false;
- // A promotion requires at least 10 recent attempts and >=80% accuracy across the most recent 10.
- let recent=s.attempts.slice(-10),recentAcc=recent.length?recent.filter(x=>x.correct).length/recent.length*100:0;
- if(recent.length>=10&&recentAcc>=80&&oldLevel<3){s.level=oldLevel+1;advanced=true;s.mastered=s.mastered||[];if(!s.mastered.includes(oldLevel))s.mastered.push(oldLevel)}
+ let oldLevel=s.level||0,recent=masteryStats(s,worldId),recentAcc=recent.pct,advancement=tryAdvance(worldId),advanced=advancement.advanced;
  save();
  document.getElementById('question').textContent=advanced?'You unlocked a new stage!':'Adventure complete!';
  document.getElementById('instruction').textContent=advanced?'Your practice is paying off. A bigger challenge is ready!':'Every adventure helps your brain grow. Keep going!';
  document.getElementById('visual').textContent=advanced?'🚀🌟🎉':'🏆🌈⭐';
- document.getElementById('choices').innerHTML=`<div class="parentstat" style="grid-column:1/-1;text-align:center"><div style="font-size:25px">${esc(current.name)}, amazing work!</div><p>⭐ ${correct} out of ${questions.length} correct (${acc}%)</p><p>${advanced?'🎉 You are ready for '+stages[s.level].name+'!': 'You are practising '+stages[oldLevel].name+'.'}</p><p class="muted">Recent skill accuracy: ${recent.length}/10 attempts counted · ${Math.round(recentAcc)}%</p></div>`;
+ document.getElementById('choices').innerHTML=`<div class="parentstat" style="grid-column:1/-1;text-align:center"><div style="font-size:25px">${esc(current.name)}, amazing work!</div><p>⭐ ${correct} out of ${questions.length} correct (${acc}%)</p><p>${advanced?'🎉 You are ready for '+stageName(worldId,s.level)+'!': 'You are practising '+stageName(worldId,oldLevel)+'.'}</p><p class="muted">Recent skill accuracy: ${recent.count}/${recent.rule.min} mastery attempts · ${Math.round(recentAcc)}% first-try accuracy · ${recent.streak}/${recent.rule.streak} first-try streak</p></div>`;
  document.getElementById('feedback').textContent=advanced?'A new adventure level is waiting!':'You are a super explorer!';
  document.getElementById('nextBtn').textContent='Back to worlds';document.getElementById('nextBtn').onclick=()=>{document.getElementById('nextBtn').onclick=nextQuestion;goHome()};document.getElementById('nextBtn').classList.remove('hide');
- speak(advanced?'Fantastic! You unlocked the next stage!':'Adventure complete! You are a super explorer!');
+ speak(advanced?'Fantastic! You unlocked '+stageName(worldId,s.level)+'!':'Adventure complete! You are a super explorer!');
 }
 function goHome(){document.getElementById('nextBtn').onclick=nextQuestion;render();show('home')}
 function showParent(){
@@ -358,11 +469,12 @@ function showParent(){
  data.profiles.forEach(p=>{
   let div=document.createElement('div');div.className='parentstat';
   let rows=worlds.map(w=>{
-   let s=skill(p,w.id),lv=s.level||0,tries=s.attempts.length,acc=recentAccuracy(s),status=levelStatus(s);
+   let s=skill(p,w.id),lv=s.level||0,tries=s.attempts.filter(a=>a.mastery!==false&&a.level===(s.level||0)).length,acc=recentAccuracy(s),status=levelStatus(s,w.id),ms=masteryStats(s,w.id);
    let mastered=s.mastered||[];
-   return `<div class="levelbox"><div class="row"><b>${w.emoji} ${w.name}</b><span class="tag">${stages[lv].name}</span></div><div class="muted">${stages[lv].age} difficulty guide · ${tries} total attempts</div><div class="row" style="margin-top:8px"><span><b>${acc}%</b> recent accuracy</span><span class="muted">${Math.min(tries,10)}/10 recent attempts</span></div><div class="meter"><span style="width:${acc}%"></span></div><div class="muted">${status}${mastered.length?' · '+mastered.length+' earlier stage(s) mastered':''}</div></div>`;
+   return `<div class="levelbox"><div class="row"><b>${w.emoji} ${w.name}</b><span class="tag">${stageName(w.id,lv)}</span></div><div class="muted">${stageInfo(w.id,lv).age} · ${tries} mastery attempts · ${s.practice||0} tracing/practice activities</div><div class="row" style="margin-top:8px"><span><b>${acc}%</b> recent accuracy</span><span class="muted">${Math.min(ms.count,ms.rule.min)}/${ms.rule.min} mastery attempts · target ${ms.rule.pct}%</span></div><div class="meter"><span style="width:${acc}%"></span></div><div class="muted">${status} · ${ms.streak}/${ms.rule.streak} first-try streak${mastered.length?' · '+mastered.length+' earlier stage(s) mastered':''}</div></div>`;
   }).join('');
-  div.innerHTML=`<div style="font-size:21px;font-weight:1000">${p.emoji} ${esc(p.name)}</div><div class="muted">⭐ ${p.stars||0} stars · ${p.done||0} questions answered</div>${rows}`;
+  let mem=skill(p,'memory'),memStats=masteryStats(mem,'memory');let memoryRow=`<div class="levelbox"><div class="row"><b>🧠 Memory Match</b><span class="tag">${stageName('memory',mem.level||0)}</span></div><div class="muted">${mem.attempts.filter(a=>a.mastery!==false&&a.level===(mem.level||0)).length} mastery games · ${memStats.pct}% accuracy · ${memStats.streak}/${memStats.rule.streak} successful streak</div><div class="muted">${levelStatus(mem,'memory')}</div></div>`;
+  div.innerHTML=`<div style="font-size:21px;font-weight:1000">${p.emoji} ${esc(p.name)}</div><div class="muted">⭐ ${p.stars||0} stars · ${p.done||0} questions answered</div>${rows}${memoryRow}`;
   el.appendChild(div);
  });
  show('parent');
@@ -381,13 +493,19 @@ function toggleSound(){sound=!sound;document.getElementById('soundToggle').textC
 function beep(ok){if(!sound)return;try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.value=ok?660:220;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.22);o.start();o.stop(c.currentTime+.23)}catch(e){}}
 
 // VERSION 3 INTERACTIVE ACTIVITIES
-let activityMode='',activityRound=0,activityScore=0,activityTotal=0,activityPrompt='',memoryDeck=[],memoryFirst=null,memoryLock=false,memoryMoves=0,traceTarget='',traceKind='',traceCanvas=null,traceCtx=null,traceDrawing=false,traceHasInk=false;
+let activityMode='',activityRound=0,activityScore=0,activityTotal=0,activityPrompt='',memoryDeck=[],memoryFirst=null,memoryLock=false,memoryMoves=0,memoryMisses=0,traceTarget='',traceKind='',traceCanvas=null,traceCtx=null,traceDrawing=false,traceHasInk=false;
 const countSets=[
  {items:['🍎','🍎','🍎'],answer:'3',options:['2','3','4','5']},
  {items:['🐟','🐟','🐟','🐟','🐟'],answer:'5',options:['3','4','5','6']},
  {items:['⭐','⭐','⭐','⭐','⭐','⭐','⭐'],answer:'7',options:['5','6','7','8']},
  {items:['🐸','🐸','🐸','🐸'],answer:'4',options:['2','3','4','5']},
  {items:['🦋','🦋','🦋','🦋','🦋','🦋'],answer:'6',options:['4','5','6','7']}
+];
+const countSetsByLevel=[
+ countSets,
+ [{items:['🍓','🍓','🍓','🍓','🍓','🍓','🍓','🍓'],answer:'8',options:['6','7','8','9']},{items:['🐝','🐝','🐝','🐝','🐝','🐝','🐝','🐝','🐝'],answer:'9',options:['7','8','9','10']},{items:['🌼','🌼','🌼','🌼','🌼','🌼','🌼','🌼','🌼','🌼'],answer:'10',options:['8','9','10','11']}],
+ [{items:Array(12).fill('⭐'),answer:'12',options:['10','11','12','13']},{items:Array(15).fill('🍎'),answer:'15',options:['13','14','15','16']},{items:Array(18).fill('🐠'),answer:'18',options:['16','17','18','19']}],
+ [{items:Array(20).fill('🟣'),answer:'20',options:['18','19','20','21']},{items:Array(25).fill('🔵'),answer:'25',options:['20','25','30','35']},{items:Array(30).fill('🟡'),answer:'30',options:['25','28','30','32']}]
 ];
 function requireExplorer(){if(!data.active){alert('Please choose a child profile first!');return false}current=data.profiles.find(p=>p.id===data.active);return !!current}
 function activityScreen(title,stageText,question,instruction,prompt){
@@ -397,8 +515,8 @@ function activityScreen(title,stageText,question,instruction,prompt){
  document.getElementById('activityNext').classList.add('hide');activityPrompt=prompt||question;speak(activityPrompt);
 }
 function activitySkill(world){return skill(current,world)}
-function recordActivity(world,correct){
- let s=activitySkill(world);s.attempts.push({correct:!!correct,when:new Date().toISOString(),activity:true});
+function recordActivity(world,correct,firstTry=true){
+ let s=activitySkill(world);s.attempts.push({correct:!!correct,completedCorrect:!!correct,masteryCorrect:!!correct&&!!firstTry,level:s.level||0,mastery:true,when:new Date().toISOString(),activity:true,retried:!firstTry});
  current.done=(current.done||0)+1;current.history=current.history||[];current.history.push({world,correct:!!correct,level:s.level||0,activity:true,when:new Date().toISOString()});
  if(correct)current.stars=(current.stars||0)+1;save();renderProfiles();
 }
@@ -406,7 +524,7 @@ function startCountDrop(){
  if(!requireExplorer())return;activityMode='count';activityRound=0;activityScore=0;activityTotal=5;showCountDrop();
 }
 function showCountDrop(){
- const item=countSets[activityRound%countSets.length],stage=stages[skill(current,'numbers').level||0];countWrongTries=0;
+ const numLevel=skill(current,'numbers').level||0,sets=countSetsByLevel[Math.min(numLevel,countSetsByLevel.length-1)],item=sets[activityRound%sets.length],stage=stageInfo('numbers',numLevel);countWrongTries=0;
  activityScreen('🧺 Count & Drop',stage.name,'How many can you count?','Drag the number into the basket — or tap it.',`Count the objects. Drag the correct number into the basket.`);
  document.getElementById('activityProgress').style.width=(activityRound/activityTotal*100)+'%';
  const content=document.getElementById('activityContent');
@@ -430,7 +548,7 @@ function checkCount(choice,answer){
   return;
  }
  if(good)activityScore++;
- recordActivity('numbers',good);
+ recordActivity('numbers',good,countWrongTries===0);
  document.getElementById('activityFeedback').textContent=good?(countWrongTries?'You got it on your second try! ⭐':'You counted them! ⭐'):'Good effort! There are '+answer+'. Let’s try another group!';
  speak(good?(countWrongTries?'You got it! Great trying again!':'You counted them! Well done!'):'Good effort. There are '+answer+'. Let’s try another group.');
  document.querySelectorAll('#numberOptions button').forEach(b=>b.disabled=true);
@@ -440,9 +558,9 @@ function checkCount(choice,answer){
 }
 function startMemory(){
  if(!requireExplorer())return;activityMode='memory';activityScore=0;activityMoves=0;memoryMoves=0;activityTotal=1;
- let pairs=[['🐶','🐶'],['🍎','🍎'],['⭐','⭐'],['🚗','🚗'],['🐸','🐸'],['🌈','🌈']];
+ let lv=skill(current,'memory').level||0;let allPairs=[['🐶','🐶'],['🍎','🍎'],['⭐','⭐'],['🚗','🚗'],['🐸','🐸'],['🌈','🌈'],['🐠','🐠'],['🌻','🌻'],['🚀','🚀'],['🦉','🦉']];let pairs=allPairs.slice(0,Math.min(10,4+lv*2));memoryMisses=0;
  memoryDeck=pairs.flat().sort(()=>Math.random()-.5);memoryFirst=null;memoryLock=false;
- const stage=stages[skill(current,'animals').level||0];
+ const stage=stageInfo('memory',skill(current,'memory').level||0);
  activityScreen('🧠 Memory Match',stage.name,'Find all the matching pairs!','Tap two cards to see if they match.','Find the matching pictures. Tap two cards.');
  document.getElementById('activityProgress').style.width='0%';
  const grid=document.createElement('div');grid.className='memory-grid';grid.id='memoryGrid';
@@ -458,19 +576,19 @@ function flipMemory(card){
   first.classList.add('matched');card.classList.add('matched');activityScore++;
   beep(true);speak('A match! Great memory!');
   if(document.querySelectorAll('.memory-card.matched').length===memoryDeck.length){
-   recordActivity('animals',true);document.getElementById('activityProgress').style.width='100%';
-   document.getElementById('activityFeedback').textContent='You found every pair! ⭐';
+   let memoryMastered=memoryMisses<=Math.max(1,Math.floor(memoryDeck.length/2/4));recordActivity('memory',memoryMastered,memoryMastered);let promotion=tryAdvance('memory');document.getElementById('activityProgress').style.width='100%';
+   document.getElementById('activityFeedback').textContent=promotion.advanced?'You found every pair carefully and unlocked a new level! 🚀':(memoryMastered?'You found every pair! ⭐ Keep practising to unlock the next level.':'You found every pair! Try to remember more cards next time to master this level.');
    document.getElementById('activityNext').textContent='Play again';document.getElementById('activityNext').classList.remove('hide');
   }
  }else{
-  memoryLock=true;beep(false);setTimeout(()=>{first.textContent='❔';card.textContent='❔';first.classList.remove('revealed');card.classList.remove('revealed');memoryLock=false},850);
+  memoryMisses++;memoryLock=true;beep(false);setTimeout(()=>{first.textContent='❔';card.textContent='❔';first.classList.remove('revealed');card.classList.remove('revealed');memoryLock=false},850);
  }
 }
 function startTracing(kind){
  if(!requireExplorer())return;activityMode='trace';traceKind=kind;
- let pool=kind==='letter'?['A','B','C','M','S','T']:['1','2','3','4','5','6'];
+ let lv=skill(current,kind==='letter'?'letters':'numbers').level||0;let letterPools=[['A','B','C','M','S','T'],['a','b','c','m','s','t'],['g','q','p','d','b','R'],['W','M','N','S','Z','F']];let numberPools=[['1','2','3','4','5','6'],['7','8','9','10','12','15'],['24','36','48','57','63','80'],['125','206','348','470','512','639']];let pool=kind==='letter'?letterPools[Math.min(lv,3)]:numberPools[Math.min(lv,3)];
  traceTarget=pool[Math.floor(Math.random()*pool.length)];
- const title=kind==='letter'?'✏️ Trace a Letter':'🔢 Trace a Number',stage=stages[skill(current,kind==='letter'?'letters':'numbers').level||0];
+ const title=kind==='letter'?'✏️ Trace a Letter':'🔢 Trace a Number',stage=stageInfo(kind==='letter'?'letters':'numbers',skill(current,kind==='letter'?'letters':'numbers').level||0);
  activityScreen(title,stage.name,'Trace the shape with your finger','Follow the faint guide. Try starting at the top!','Trace the '+(kind==='letter'?'letter ':'number ')+traceTarget+'.');
  document.getElementById('activityProgress').style.width='0%';
  const content=document.getElementById('activityContent');
@@ -484,7 +602,7 @@ function tracePoint(e){let r=traceCanvas.getBoundingClientRect();return{x:(e.cli
 function clearTrace(){if(!traceCtx)return;traceCtx.clearRect(0,0,traceCanvas.width,traceCanvas.height);traceHasInk=false}
 function finishTrace(){
  if(!traceHasInk){document.getElementById('activityFeedback').textContent='Give it a try — draw on the page first!';speak('Draw the letter or number first.');return}
- let world=traceKind==='letter'?'letters':'numbers';recordActivity(world,true);
+ let world=traceKind==='letter'?'letters':'numbers';recordPractice(world);
  document.getElementById('activityFeedback').textContent='Wonderful practising! 🌟';
  document.getElementById('activityProgress').style.width='100%';
  document.getElementById('activityNext').textContent='Trace another';document.getElementById('activityNext').classList.remove('hide');
@@ -494,11 +612,32 @@ function finishTrace(){
 // Reading & phonics grows with the child's Letters world stage.
 const phonicsBank=[
  [
-  {kind:'letter',target:'M',sound:'mmm',example:'moon',emoji:'🌙',options:['M','S','A','T'],prompt:'Listen for the first sound in moon. Which letter makes mmm? '},
-  {kind:'letter',target:'S',sound:'sss',example:'sun',emoji:'☀️',options:['F','S','M','P'],prompt:'Sun starts with sss. Find the letter.'},
-  {kind:'letter',target:'A',sound:'a as in apple',example:'apple',emoji:'🍎',options:['O','A','E','U'],prompt:'Apple starts with the short a sound. Find A.'},
-  {kind:'letter',target:'F',sound:'fff',example:'fish',emoji:'🐟',options:['V','F','S','B'],prompt:'Fish starts with fff. Find the letter.'},
-  {kind:'letter',target:'T',sound:'t',example:'turtle',emoji:'🐢',options:['D','T','C','L'],prompt:'Turtle starts with t. Find the letter.'}
+  {kind:'letter',target:'A',sound:'short a',soundKey:'A',example:'apple',emoji:'🍎',options:['A','E','I','O'],prompt:'Apple begins with the short a sound. Which letter makes it?'},
+  {kind:'letter',target:'B',sound:'b',soundKey:'B',example:'ball',emoji:'⚽',options:['B','D','P','V'],prompt:'Listen for the first sound in ball.'},
+  {kind:'letter',target:'C',sound:'k',soundKey:'C',example:'cat',emoji:'🐱',options:['C','S','K','G'],prompt:'Cat begins with the hard c sound.'},
+  {kind:'letter',target:'D',sound:'d',soundKey:'D',example:'dog',emoji:'🐶',options:['D','B','T','G'],prompt:'Listen for the first sound in dog.'},
+  {kind:'letter',target:'E',sound:'short e',soundKey:'E',example:'egg',emoji:'🥚',options:['E','A','I','U'],prompt:'Egg begins with the short e sound.'},
+  {kind:'letter',target:'F',sound:'fffffff',soundKey:'F',example:'fish',emoji:'🐟',options:['F','V','S','P'],prompt:'Listen for the long, airy sound at the start of fish.'},
+  {kind:'letter',target:'G',sound:'g',soundKey:'G',example:'goat',emoji:'🐐',options:['G','J','C','D'],prompt:'Goat begins with the hard g sound.'},
+  {kind:'letter',target:'H',sound:'h',soundKey:'H',example:'hat',emoji:'🎩',options:['H','F','N','W'],prompt:'Hat begins with a gentle breathy sound.'},
+  {kind:'letter',target:'I',sound:'short i',soundKey:'I',example:'insect',emoji:'🐞',options:['I','E','A','O'],prompt:'Insect begins with the short i sound.'},
+  {kind:'letter',target:'J',sound:'j',soundKey:'J',example:'jam',emoji:'🍓',options:['J','G','Y','C'],prompt:'Jam begins with the j sound.'},
+  {kind:'letter',target:'K',sound:'k',soundKey:'K',example:'kite',emoji:'🪁',options:['K','C','G','T'],prompt:'Kite begins with the k sound.'},
+  {kind:'letter',target:'L',sound:'lllllll',soundKey:'L',example:'lion',emoji:'🦁',options:['L','R','N','W'],prompt:'Listen for the long l sound at the start of lion.'},
+  {kind:'letter',target:'M',sound:'mmmmmmmm',soundKey:'M',example:'moon',emoji:'🌙',options:['M','N','S','W'],prompt:'Listen for the long, humming sound at the start of moon.'},
+  {kind:'letter',target:'N',sound:'nnnnnnn',soundKey:'N',example:'nest',emoji:'🪺',options:['N','M','L','H'],prompt:'Listen for the long n sound at the start of nest.'},
+  {kind:'letter',target:'O',sound:'short o',soundKey:'O',example:'octopus',emoji:'🐙',options:['O','A','U','E'],prompt:'Octopus begins with the short o sound.'},
+  {kind:'letter',target:'P',sound:'p',soundKey:'P',example:'pig',emoji:'🐷',options:['P','B','T','F'],prompt:'Pig begins with a quick p sound.'},
+  {kind:'letter',target:'Q',sound:'kw',soundKey:'Q',example:'queen',emoji:'👑',options:['Q','K','G','C'],prompt:'Queen begins with the qu sound.'},
+  {kind:'letter',target:'R',sound:'rrrrrrr',soundKey:'R',example:'rabbit',emoji:'🐰',options:['R','L','W','N'],prompt:'Listen for the r sound at the start of rabbit.'},
+  {kind:'letter',target:'S',sound:'ssssssss',soundKey:'S',example:'sun',emoji:'☀️',options:['S','F','Z','C'],prompt:'Listen for the long, hissing sound at the start of sun.'},
+  {kind:'letter',target:'T',sound:'t',soundKey:'T',example:'turtle',emoji:'🐢',options:['T','D','P','K'],prompt:'Turtle begins with a quick t sound.'},
+  {kind:'letter',target:'U',sound:'short u',soundKey:'U',example:'umbrella',emoji:'☂️',options:['U','A','O','E'],prompt:'Umbrella begins with the short u sound.'},
+  {kind:'letter',target:'V',sound:'vvvvvvv',soundKey:'V',example:'van',emoji:'🚐',options:['V','F','W','B'],prompt:'Listen for the buzzing v sound at the start of van.'},
+  {kind:'letter',target:'W',sound:'w',soundKey:'W',example:'water',emoji:'💧',options:['W','V','Y','R'],prompt:'Water begins with the w sound.'},
+  {kind:'letter',target:'X',sound:'ks',soundKey:'X',example:'box',emoji:'📦',options:['X','S','Z','C'],prompt:'The letter x often makes the ks sound, as heard at the end of box.'},
+  {kind:'letter',target:'Y',sound:'y',soundKey:'Y',example:'yellow',emoji:'💛',options:['Y','J','W','I'],prompt:'Yellow begins with the y sound.'},
+  {kind:'letter',target:'Z',sound:'zzzzzzz',soundKey:'Z',example:'zebra',emoji:'🦓',options:['Z','S','V','J'],prompt:'Listen for the buzzing z sound at the start of zebra.'}
  ],
  [
   {kind:'word',word:'CAT',sounds:['k','a','t'],emoji:'🐱',options:['CAT','SUN','MAP','DOG'],prompt:'Say each sound, then slide them together to read the word.'},
@@ -530,12 +669,12 @@ function startReading(){
 }
 function showReading(){
  const level=skill(current,'letters').level||0,q=readingQuestions[readingRound];readingWrong=0;
- const stage=stages[level],content=document.getElementById('activityContent');
+ const stage=stageInfo('letters',level),content=document.getElementById('activityContent');
  activityScreen('📚 Reading & Phonics',stage.name,'Let’s make sounds and read!','Listen, say the sounds out loud, then try it yourself.',q.prompt);
  document.getElementById('activityProgress').style.width=(readingRound/readingTotal*100)+'%';
  let html=`<div class="big-visual" style="min-height:85px;font-size:76px">${q.emoji||'📖'}</div>`;
  if(q.kind==='letter'){
-  html+=`<div class="activity-help">Listen to the sound. Say it out loud. What letter makes that sound?</div><div class="phonics-word">${q.sound}</div><div class="activity-help">As in ${q.example} ${q.emoji}</div>`;
+  html+=`<div class="activity-help">Tap the speaker to hear the sound. Say it out loud. What letter makes that sound?</div><div class="phonics-word">${q.sound}</div><button type="button" class="bigbtn secondary" onclick="playLetterSound('${q.soundKey}')">🔊 Hear the letter sound</button><div class="activity-help">As in ${q.example} ${q.emoji}</div>`;
  }else if(q.kind==='word'){
   html+=`<div class="activity-help">Tap each sound and say it. Then press “Blend it” and say the whole word.</div><div class="phoneme-row">${q.sounds.map((x,i)=>`<button type="button" class="phoneme" data-sound="${x}">${x}</button>`).join('')}</div><div class="phonics-word">${q.word}</div><button class="bigbtn secondary" onclick="blendReadingWord()">🔊 Blend it slowly</button>`;
  }else{
@@ -553,6 +692,17 @@ function showReading(){
   btn.addEventListener('click',()=>speak(btn.dataset.sound||btn.textContent));
  });
 }
+// Phonics sound playback: continuous sounds are spoken as one uninterrupted string.
+function playLetterSound(letter){
+ const continuous={F:'ffffffff',L:'llllllll',M:'mmmmmmmmmm',N:'nnnnnnnn',R:'rrrrrrrr',S:'ssssssssss',V:'vvvvvvvv',Z:'zzzzzzzzzz'};
+ const quick={B:'buh',C:'kuh',D:'duh',G:'guh',H:'hhh',J:'juh',K:'kuh',P:'puh',T:'tuh',W:'wuh',Y:'yuh',Q:'kwuh',X:'ks'};
+ const vowels={A:'short a as in apple',E:'short e as in egg',I:'short i as in insect',O:'short o as in octopus',U:'short u as in umbrella'};
+ let utterance=continuous[letter]||quick[letter]||vowels[letter]||letter;
+ if(!sound||!('speechSynthesis'in window))return;
+ speechSynthesis.cancel();
+ let u=new SpeechSynthesisUtterance(utterance);
+ u.rate=continuous[letter]?0.62:0.78;u.pitch=1.05;u.lang='en-CA';speechSynthesis.speak(u);
+}
 function speakPhoneme(i){let q=readingQuestions[readingRound];if(q && q.sounds && q.sounds[i])speak(q.sounds[i]);}
 function blendReadingWord(){let q=readingQuestions[readingRound];speak(q.sounds.join(' ... ')+' ... '+q.word);}
 function speakReadingSentence(){let q=readingQuestions[readingRound];speak(q.word);}
@@ -561,7 +711,7 @@ function answerReading(btn,choice){
  const answer=q.kind==='letter'?q.target:q.word,good=choice===answer;
  if(!good&&readingWrong===0){readingWrong++;btn.disabled=true;btn.style.background='#ffe1e8';document.getElementById('activityFeedback').textContent='Good try! Listen and have another go. 💛';speak('Good try. Have another go. You can do it!');beep(false);return}
  if(good)readingScore++;
- recordActivity('letters',good);
+ recordActivity('letters',good,readingWrong===0);
  document.querySelectorAll('#readingOptions button').forEach(b=>{b.disabled=true;if(b.textContent===answer)b.style.background='#d8ffed'});
  document.getElementById('activityFeedback').textContent=good?(readingWrong?'You sounded it out on your second try! ⭐':'Fantastic reading! ⭐'):'That was a tricky one. The answer is '+answer+'. Keep practising!';
  speak(good?'Well done! You got it!':'The answer is '+answer+'. Let’s keep learning.');
@@ -570,7 +720,7 @@ function answerReading(btn,choice){
 }
 function finishReading(){
  activityMode='readingComplete';
- activityScreen('🏆 Reading adventure complete!',stages[skill(current,'letters').level||0].name,'You practised '+readingScore+' out of '+readingTotal+'!','Every sound you practise helps you grow as a reader.','Amazing reading practice! You are growing your reading skills.');
+ let promotion=tryAdvance('letters');activityScreen(promotion.advanced?'🚀 Reading level unlocked!':'🏆 Reading adventure complete!',stageName('letters',skill(current,'letters').level||0),'You practised '+readingScore+' out of '+readingTotal+'!','Every sound you practise helps you grow as a reader. '+(promotion.advanced?'You showed strong first-try mastery!':'Keep practising to unlock the next level.'),'Amazing reading practice! You are growing your reading skills.');
  document.getElementById('activityContent').innerHTML='<div class="big-visual">📚🌟🦊</div><div class="activity-help">Keep practising little and often. Grown-ups can help children say the sounds and blend them together.</div>';
  document.getElementById('activityNext').textContent='Read again';document.getElementById('activityNext').classList.remove('hide');
 }
@@ -578,7 +728,7 @@ function finishReading(){
 function activityNext(){
  if(activityMode==='count'){
   if(activityRound<activityTotal-1){activityRound++;showCountDrop();return}
-  activityScreen('🏆 Count & Drop complete!',stages[skill(current,'numbers').level||0].name,'You earned '+activityScore+' stars!','Great counting practice.','You earned '+activityScore+' stars. Great counting!');
+  let promotion=tryAdvance('numbers');activityScreen(promotion.advanced?'🚀 New number level unlocked!':'🏆 Count & Drop complete!',stageName('numbers',skill(current,'numbers').level||0),'You earned '+activityScore+' stars!','Great counting practice. '+(promotion.advanced?'You showed strong first-try mastery!':'Keep practising to unlock the next level.'),'You earned '+activityScore+' stars. Great counting!');
   document.getElementById('activityContent').innerHTML='<div class="big-visual">🌟🧺🎉</div>';
   document.getElementById('activityNext').textContent='Back to adventures';document.getElementById('activityNext').onclick=()=>{document.getElementById('activityNext').onclick=activityNext;goHome()};
   document.getElementById('activityNext').classList.remove('hide');return;
